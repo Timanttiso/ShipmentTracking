@@ -8,8 +8,8 @@ beforeEach(async () => {
     await db.raw('TRUNCATE users, destinations, shipments, ships, user_ships RESTART IDENTITY CASCADE');
     [user] = await db('users').insert({ username: 'UnitTestUser', password_hash: 'TestPass', email:'UnitTestUser@Test.com' }).returning('*');
     [user2] = await db('users').insert({ username: 'UnitTestUser2', password_hash: 'TestPass2', email:'UnitTestUser2@Test.com' }).returning('*');
-    [destination] = await db('destinations').insert({ destination_name: 'UnitTestDestination', lon: 20.00, lat: 40.00, user_id: user.id }).returning('*');
-    [ship] = await db('ships').insert({ ship_name: 'UNITTESTSHIP', mmsi: '230000001', lon: 20.00, lat: 60.00 }).returning('*');
+    [destination] = await db('destinations').insert({ destination_name: 'UnitTestDestination', lon: 1.00, lat: 0.00, user_id: user.id }).returning('*');
+    [ship] = await db('ships').insert({ ship_name: 'UNITTESTSHIP', mmsi: '230000001', lon: 0.00, lat: 0.00 }).returning('*');
     [ship2] = await db('ships').insert({ ship_name: 'UNITTESTSHIP2', mmsi: '230000002', lon: 20.00, lat: 30.00 }).returning('*');
     [user_ship] = await db('user_ships').insert({ user_id: user.id, ship_id: ship.id, ship_nickname: 'UnitTestShip'}).returning('*');
     [user_ship2] = await db('user_ships').insert({ user_id: user.id, ship_id: ship2.id, ship_nickname: 'UnitTestShip2'}).returning('*')
@@ -312,5 +312,24 @@ describe('Shipment model unit tests', () => {
         existingShipment = await Shipment.getById(addedShipment[0].id, user.id)
 
         expect(existingShipment).toBeUndefined()
+    }),
+
+    test('Get distance between shipments ship and destinations', async () => {
+        const input = {
+            shipment_name: 'UnitTestShipment',
+            eta: eta,
+            status: 1,
+            user_id: user.id,
+            destination_id: destination.id,
+            ship_id: ship.id
+        }
+
+        await Shipment.add(input)
+
+        const result = await Shipment.getDistanceFromShipToDestination()
+        
+        // One degree of change is about 111.19 km
+        // Ship and destination used in this shipment differ by exactly one degree in lon
+        expect(Number(result[0].distance_km)).toBeCloseTo(111.19, 1)
     })
 })
