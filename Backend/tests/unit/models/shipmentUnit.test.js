@@ -21,6 +21,7 @@ afterAll(async () => {
 
 describe('Shipment model unit tests', () => {
     const eta = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString()
+    const lateEta = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString()
 
     test('Add shipment', async () => {
         const input = {
@@ -331,5 +332,21 @@ describe('Shipment model unit tests', () => {
         // One degree of change is about 111.19 km
         // Ship and destination used in this shipment differ by exactly one degree in lon
         expect(Number(result[0].distance_km)).toBeCloseTo(111.19, 1)
+    }),
+
+    test('Mark late shipments as late status (3) and check they updated', async () => {
+        const [LateShipment1] = await db('shipments').insert({ shipment_name: 'Late Unit Test Shipment 1', eta: lateEta, status: 1, user_id: user.id, destination_id: destination.id, ship_id: ship.id }).returning('*')
+        const [LateShipment2] = await db('shipments').insert({ shipment_name: 'Late Unit Test Shipment 2', eta: lateEta, status: 1, user_id: user.id, destination_id: destination.id, ship_id: ship2.id }).returning('*')
+        await db('shipments').insert({ shipment_name: 'On Time Unit Test Shipment', eta: eta, status: 1, user_id: user.id, destination_id: destination.id, ship_id: ship.id })
+
+        await Shipment.markLate()
+
+        const results = await Shipment.getAllForUserByStatus(user.id, 3)
+
+        expect(results[0].shipment_name).toBe(LateShipment1.shipment_name)
+        expect(results[0].eta).toBeDefined()
+        expect(results[1].shipment_name).toBe(LateShipment2.shipment_name)
+        expect(results[1].eta).toBeDefined()
+        expect(results.length).toBe(2)
     })
 })

@@ -22,6 +22,7 @@ export default interface Shipment {
 	destination_name: string;
 	destination_lon: number;
 	destination_lat: number;
+	distance_km: number;
 	ship_id: number;
 	user_id: number;
 }

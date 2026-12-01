@@ -28,7 +28,8 @@ const Shipment = {
                 'sh.mmsi',
                 'sh.lon',
                 'sh.lat',
-                'sh.updated_at as ship_updated_at'
+                'sh.updated_at as ship_updated_at',
+                dbConn.raw(`round((${Haversine_km})::numeric, 2) as distance_km`)
             )
     },
     async getAllForUserByStatus(user_id, status, dbConn = db){
@@ -46,7 +47,8 @@ const Shipment = {
                 'sh.mmsi',
                 'sh.lon',
                 'sh.lat',
-                'sh.updated_at as ship_updated_at'
+                'sh.updated_at as ship_updated_at',
+                 dbConn.raw(`round((${Haversine_km})::numeric, 2) as distance_km`)
             )
     },
     async getById(id, user_id, dbConn = db){
@@ -64,7 +66,8 @@ const Shipment = {
                 'sh.mmsi',
                 'sh.lon',
                 'sh.lat',
-                'sh.updated_at as ship_updated_at'
+                'sh.updated_at as ship_updated_at',
+                 dbConn.raw(`round((${Haversine_km})::numeric, 2) as distance_km`) // could maybe used to display the distance for the user, though this does not take into account any land between the ship and the destination
             )
             .first()
     },
@@ -99,6 +102,43 @@ const Shipment = {
                 'sh.mmsi',
                 dbConn.raw(`${Haversine_km} as distance_km`)
             )
+    },
+
+    async markArrived(dbConn = db){
+        const arrivedIds = dbConn('shipments as s')
+            .join('ships as sh', 's.ship_id', 'sh.id')
+            .join('destinations as d', 's.destination_id', 'd.id')
+            .whereIn('s.status', [1, 3])
+            .whereNotNull('sh.lat')
+            .whereNotNull('sh.lon')
+            .whereRaw(`${Haversine_km} <= 5`)
+            .select('s.id')
+
+        return dbConn('shipments')
+            .whereIn('id', arrivedIds)
+            .whereIn('status', [1, 3])
+            .update({ status: 2 })
+            .returning('*')
+    },
+
+    async markLate(dbConn = db){
+        const today = new Date()
+
+        const lateIds = dbConn('shipments as s')
+            .join('ships as sh', 's.ship_id', 'sh.id')
+            .join('destinations as d', 's.destination_id', 'd.id')
+            .where('s.status', 1)
+            .whereNotNull('sh.lat')
+            .whereNotNull('sh.lon')
+            .whereRaw(`${Haversine_km} > 5`)
+            .whereRaw('s.eta < ?', today)
+            .select('s.id')
+
+        return dbConn('shipments')
+            .whereIn('id', lateIds)
+            .where('status', 1)
+            .update({ status: 3 })
+            .returning('*')
     }
 }
 

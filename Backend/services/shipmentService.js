@@ -88,6 +88,14 @@ const ShipmentService = {
 
     async getDistanceFromShipToDestination(){
         return await Shipment.getDistanceFromShipToDestination()
+    },
+
+    async UpdateArrivedShipments(){
+        return await Shipment.markArrived()
+    },
+
+    async UpdateLateShipments(){
+        return await Shipment.markLate()
     }
 }
 

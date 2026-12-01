@@ -155,6 +155,10 @@ export default function ShipmentInfoPopup({
 								</span>
 							</dd>
 						</div>
+						<div>
+							<dt>Matka määränpäähän</dt>
+							<dd>{activeMap.distance_km} km</dd>
+						</div>
 					</dl>
 					{activeMap.lat !== null && activeMap.lon !== null ? (
 						<LocationDisplay

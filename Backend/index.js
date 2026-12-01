@@ -4,10 +4,12 @@ import logger from './utils/logger.js';
 import RefreshTokenService from './services/refreshTokenService.js';
 import startMqttWorker from './mqtt/mqtt.index.js';
 import ShipService from './services/shipService.js';
+import ShipmentService from './services/shipmentService.js';
 import { requestSubscriptionReload } from './mqtt/mqtt.index.js';
 
 const cleanUpInterval = 60 * 60 * 1000; //hour in ms
 const shipCleanupInterval = 24 * 60 * 60 * 1000 // 24 hours, daily
+const statusCheckInterval = 60 * 1000 // 1 minute in ms
 
 const server = app.listen(config.PORT, () => {
     logger.info(`API running on port: ${config.PORT}`);
@@ -46,6 +48,25 @@ const cleanupShips = async () => {
 cleanupShips();
 const shipTimer = setInterval(cleanupShips, shipCleanupInterval);
 shipTimer.unref();
+
+const statusCheck = async () => {
+    try{
+        const arrived = await ShipmentService.UpdateArrivedShipments()
+        const late = await ShipmentService.UpdateLateShipments()
+        if(arrived.length > 0){
+            logger.info(`Marked ${arrived.length} shipments as arrived`)
+        }
+        if(late.length > 0){
+            logger.info(`Marked ${late.length} shipments as late`)
+        }
+    }
+    catch(error){
+        logger.error('Ship arrival check failed: ', error)
+    }
+}
+
+const statusTimer = setInterval(statusCheck, statusCheckInterval)
+statusTimer.unref()
 
 async function gracefulShutdown() {
     if (shuttingDown) return;
