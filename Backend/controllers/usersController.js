@@ -110,6 +110,17 @@ usersRouter.post('/register', auth.authenticationNotRequired, validate(registerS
 
 })
 
+/*
+Userful postman auto script to automatically set the token in your vault so you don't have to always manually insert it
+FIY using this requires scripts to have access to your vault in postman. This can be found in vault settings
+if(pm.response.code === 200){
+    const data = pm.response.json();
+
+    if(data.token){
+        await pm.vault.set('TokenFieldName', 'bearer ' + data.token)
+    }
+}
+*/
 // Checks user's password and name and returns a JSON web token and a refresh token if password and name match
 usersRouter.post('/login', loginLimiter, auth.authenticationNotRequired, validate(loginSchema), async (request, response, next) => {
     try{

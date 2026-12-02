@@ -42,6 +42,20 @@ const Ship = {
             .distinct('ships.mmsi')
             .whereIn('shipments.status', [1, 3]);
     },
+    async GetNonFollowedShipsForUser(user_id, dbConn = db){
+        return dbConn('ships as s')
+            .whereNotExists(
+                dbConn('user_ships as us')
+                    .select(1)
+                    .whereRaw('us.ship_id = s.id')
+                    .where('us.user_id', user_id)
+            )
+            .select(
+                's.id as id',
+                's.mmsi',
+                's.ship_name'
+            )
+    },
 
     async DeleteDeprecated(dbConn = db){
         return dbConn('ships')

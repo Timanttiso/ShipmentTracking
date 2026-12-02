@@ -44,6 +44,17 @@ shipsRouter.get('/ship/:id', auth.authenticationRequired, async (request, respon
         next(error)
     }
 })
+
+shipsRouter.get('/unfollowed', auth.authenticationRequired, async (request, response, next) => {
+    try{
+        const unFollowedShips = await ShipService.GetNonFollowedShips(request.user.id)
+
+        response.status(200).json(unFollowedShips)
+    }
+    catch(error){
+        next(error)
+    }
+})
 //#endregion
 
 //#region POST endpoints

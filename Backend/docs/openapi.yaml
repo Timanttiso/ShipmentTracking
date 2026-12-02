@@ -1,0 +1,106 @@
+openapi: 3.0.3
+info:
+  title: Shipment Tracking API
+  version: 0.1.0
+  description: API documentation for the shipment tracking web app
+servers:
+  - url: http://localhost:3001
+tags:
+  - name: Auth/Users
+  - name: Ships
+  - name: Destinations
+  - name: Shipments
+
+
+paths:
+  /api/auth/login:
+    post:
+      tags: [Auth/Users]
+      summary: Log in user
+      descriptions: Returns access token for the user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: 
+              type: object
+              required: [username, password]
+              properties:
+                username: { type: string }
+                password: { type: string, format: password }
+      responses:
+        '200':
+          description: Logged in successfully
+          headers:
+            Set-Cookie:
+              description: RefreshToken cookie
+              schema: { type: string }
+          content: 
+            application/json:
+              schema:
+                type: object
+                properties: 
+                  token: { type: string }
+        '401':
+          description: Unauthorized, already logged in
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string }
+        '403':
+          description: Already logged in
+          content:
+            application/json:
+              schema:  
+                type: object
+                properties:
+                  error: { type: string }
+        '429':
+          description: Too many log in attempts
+          content:
+            application/json:
+              schema:  
+                type: object
+                properties:
+                  error: { type: string }
+  /api/auth/me:
+    get:
+      tags: [Auth/Users]
+      summary: Gets info on current user
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: The current user's info
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: { type: integer }
+                  username: { type: string }
+                  email: { type: string, format: email }
+                  default_destination_id: { type: integer }
+                  default_destination_name: { type: string }
+        '401': 
+          description: Error, user not logged in
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string }
+
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    refreshCookie:
+      type: apiKey
+      in: cookie
+      name: refreshToken
+      

@@ -7,6 +7,7 @@ import usersRouter from './controllers/usersController.js'
 import DestinationRouter from './controllers/destinationController.js'
 import shipsRouter from './controllers/shipsController.js'
 import healthRouter from './controllers/healthController.js'
+import { docsRouter } from './docs/swagger.js'
 
 const app = express()
 
@@ -24,6 +25,11 @@ app.use('/api/destinations', DestinationRouter)
 app.use('/api/ships', shipsRouter)
 app.use('/api/auth', usersRouter)
 app.use('/api/health', healthRouter)
+
+// Access locally here: http://localhost:3001/api/docs
+if(process.env.NODE_ENV !== 'production'){
+    app.use('/api/docs', ...docsRouter)
+}
 
 app.use(middleware.unknownEndpoint)
 app.use(middleware.errorHandler)

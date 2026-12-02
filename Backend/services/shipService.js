@@ -33,6 +33,12 @@ const ShipService = {
         return UserShip
     },
 
+    async GetNonFollowedShips(user_id){
+        const unFollowedShips = await Ship.GetNonFollowedShipsForUser(user_id)
+
+        return unFollowedShips
+    },
+
     async UpdateShip(user_id, ship_id, { ship_nickname, mmsi }){
         const ExistingShip = await Ship.GetById(ship_id)
         const ExistingConnection = await User_Ship.GetUserShipByShipId(user_id, ship_id)
