@@ -42,7 +42,7 @@ paths:
                 properties: 
                   token: { type: string }
         '401':
-          description: Unauthorized, already logged in
+          description: Unauthorized, already logged in or wrong password/username
           content:
             application/json:
               schema: 

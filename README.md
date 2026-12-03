@@ -102,6 +102,9 @@ The terminal will display where the frontend started running and you can open th
 * cross-env — Allows using environmental variables across multiple OSs
 * nodemon — Development tool for restarting application upon a code change
 * cookie-parser — Cookie parser library
+* yaml — support for reading YAML files
+* swagger-ui-express — Swagger ui for openapi documentation with express
+* zod — API endpoint validation middleware
 
 ---
 ### Available API endpoints
@@ -138,7 +141,9 @@ The terminal will display where the frontend started running and you can open th
 ||||
 |GET     |  /api/health/live                    |From here you can check that the api can recieve requests       |
 |GET     |  /api/health/ready                   |From here you can check that the database is working            |
-
+||||
+|GET     |  /api/docs                           |Contains the swagger openapi documentation                      |
+||||
 
 ### Backend project structure
 The backend API project follows a Controller-Service-Model pattern. Below you can see the whole project structure for the backend side of the application.
@@ -163,6 +168,9 @@ backend/
 │   ├── seeds/                                      # Seeds populate the database with predefined data
 │   │   └── demo.js                                 # A seed to populate database with presentation ready data
 │   └── db.js                                       # Contains the primary database instance used in the models
+├── docs/                                           # Swagger documentation related files
+│   ├── openapi.yaml                                # Yaml file that contains the openapi style documentation
+│   └── swagger.js                                  # Contains the docs router with the code that reads the doc spec
 ├── models/                                         # Models interact with the database
 │   ├── destination.js
 │   ├── refreshToken.js
@@ -207,11 +215,14 @@ backend/
 │   │   │   └── usersControllerUnit.test.js
 │   │   ├── models/                                 # Model unit tests
 │   │   │   ├── destinationUnit.test.js
+│   │   │   ├── refreshTokenUnit.test.js
+│   │   │   ├── shipmentUnit.test.js
 │   │   │   ├── shipUnit.test.js
 │   │   │   ├── user_shipUnit.test.js
 │   │   │   └── usersUnit.test.js
 │   │   └── services/                               # Service unit tests
 │   │       ├── destinationServiceUnit.test.js
+│   │       ├── refreshTokenServiceUnit.test.js
 │   │       ├── shipmentsServiceUnit.test.js
 │   │       ├── shipServiceUnit.test.js
 │   │       └── userServiceUnit.test.js
@@ -222,7 +233,9 @@ backend/
 │   ├── config.js                                   # Configuration file
 │   ├── logger.js                                   # Logger middleware
 │   ├── LoginLimiter.js                             # Login limiter middleware
-│   └── tokens.js                                   # Token related methods
+│   ├── middleware.js                               # Contains error handler
+│   ├── tokens.js                                   # Token related methods
+│   └── validate.js                                 # Zod validation middleware
 └── README.md
 ```
 
@@ -253,5 +266,9 @@ Replace the "TestPass" with your own password if you wish. It will give the give
 ### Backend CI pipeline
 
 For this project we have made a simple backend CI pipeline that is used for testing. When backend code is pushed to the repository the CI pipeline runs all of the unit and integration test suites against the uploaded version of the codebase. Changes made to the frontend side of the project do not trigger the CI pipeline. The pipeline was created using Github Actions. The pipeline makes sure that the uploaded code actually works in the intended manner.
+
+### Backend swagger openapi documentation
+
+The API contains swagger style openapi documentation. The documentation contains detailed information about the endpoints that the API exposes. From the documentation you are able to try to use the endpoints and make requests to the endpoint to see how they respond. You can access the swagger openapi documentation by running the API in development mode and going to the following address: ***http://localhost:3001/api/docs***. To use the authentication required endpoints you will have to login first and set the received token in the authentication scheme. To access them you will have to click the lock icon in the UI.
 
 ---
