@@ -11,7 +11,6 @@ tags:
   - name: Destinations
   - name: Shipments
 
-
 paths:
   /api/auth/login:
     post:
@@ -42,7 +41,7 @@ paths:
                 properties: 
                   token: { type: string }
         '401':
-          description: Unauthorized, already logged in or wrong password/username
+          description: Wrong password/username
           content:
             application/json:
               schema: 
@@ -91,7 +90,137 @@ paths:
                 type: object
                 properties:
                   error: { type: string }
-
+  /api/auth/register:
+    post:
+      tags: [Auth/Users]
+      summary: Registers a new user
+      requestBody: 
+        required: true
+        content:
+            application/json:
+              schema: 
+                type: object
+                required: [username, password, email]
+                properties:
+                  username: { type: string }
+                  password: { type: string, format: password }
+                  email: { type: string, format: email }
+      responses:
+        '201':
+          description: User registered successfully
+          content: 
+            application/json:
+              schema:
+                type: object
+                properties: 
+                  id: { type: integer }
+                  username: { type: string }
+                  email: { type: string, format: email }
+                  default_destination_id: { type: integer }
+        '400':
+          description: Missing values
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string }
+        '403':
+          description: Unauthorized, already logged in
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string }
+        '409':
+          description: Username or email already taken
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string }
+  /api/auth/refresh:
+    post:
+      tags: [Auth/Users]
+      summary: Gives the user a new token with a valid refresh token
+      security: [{ refreshCookie: [] }]
+      responses:
+        '200':
+          description: New access token granted
+          content:
+            application/json:
+                schema:
+                  type: object
+                  properties: 
+                    token: { type: string }
+        '401': 
+          description: Error, user missing refresh token, or other values missing
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string }
+  /api/auth/logout:
+    post:
+      tags: [Auth/Users]
+      summary: Logs the user out by removing their refresh token
+      responses:
+        '204':
+          description: Successfully logged the user out
+        '404': 
+          description: Error, user missing refresh token
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string }
+  /api/auth/settings:
+    patch:
+      tags: [Auth/Users]
+      summary: Allows the user to change their settings
+      security: [{ bearerAuth: [] }]
+      requestBody: 
+        required: true
+        content:
+          application/json:
+            schema: 
+              type: object
+              properties:
+                username: { type: string }
+                email: { type: string, format: email }
+                default_destination_id: { type: integer }
+      responses:
+        '200':
+          description: User's settings updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: { type: integer }
+                  username: { type: string }
+                  email: { type: string, format: email }
+                  default_destination_id: { type: integer }
+        '409':
+          description: Username or email already taken
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string }
+        '404':
+          description: Destination with given id not found
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string }
 
 components:
   securitySchemes:
@@ -103,4 +232,3 @@ components:
       type: apiKey
       in: cookie
       name: refreshToken
-      
