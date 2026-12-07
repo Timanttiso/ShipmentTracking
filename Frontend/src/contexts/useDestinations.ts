@@ -14,7 +14,7 @@ export const DestinationsContext = createContext<DestinationContextValue | undef
 export default function useDestinations() {
 	const context = useContext(DestinationsContext);
 	if (!context) {
-		throw new Error('useDestinations must be used within an AuthProvider');
+		throw new Error('useDestinations must be used within a DestinationProvider');
 	}
 	return context;
 }

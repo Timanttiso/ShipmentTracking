@@ -12,7 +12,7 @@ export const ShipContext = createContext<ShipContextValue | undefined>(undefined
 export default function useShips() {
 	const context = useContext(ShipContext);
 	if (!context) {
-		throw new Error('useShips must be used within an AuthProvider');
+		throw new Error('useShips must be used within a ShipProvider');
 	}
 	return context;
 }
