@@ -6,12 +6,49 @@ info:
 servers:
   - url: http://localhost:3001
 tags:
+  - name: Health
   - name: Auth/Users
-  - name: Ships
   - name: Destinations
+  - name: Ships
   - name: Shipments
 
 paths:
+  /api/health/live:
+    get:
+      tags: [Health]
+      summary: A basic live health endpoint. Can be used to check if the API can receive requests
+      responses:
+        '200':
+          description: API is able to recieve requests
+          content: 
+            application/json:
+              schema:
+                type: object
+                properties: 
+                  status: { type: string, example: "Ok" }
+  /api/health/ready:
+    get:
+      tags: [Health]
+      summary: A ready check health endpoint. Can be used to check that the API is ready to receive requests and that the database is up
+      responses:
+        '200':
+          description: API is ready to recieve requests
+          content: 
+            application/json:
+              schema:
+                type: object
+                properties: 
+                  status: { type: string, example: "Ok" }
+                  database: { type: string, example: "up"}
+        '503':
+          description: API and/or database is down
+          content: 
+            application/json:
+              schema:
+                type: object
+                properties: 
+                  status: { type: string, example: "unavailable" }
+                  database: { type: string, example: "down"}
   /api/auth/login:
     post:
       tags: [Auth/Users]
@@ -25,8 +62,8 @@ paths:
               type: object
               required: [username, password]
               properties:
-                username: { type: string }
-                password: { type: string, format: password }
+                username: { type: string, example: "User 1" }
+                password: { type: string, format: password, example: "Password123!" }
       responses:
         '200':
           description: Logged in successfully
@@ -39,7 +76,7 @@ paths:
               schema:
                 type: object
                 properties: 
-                  token: { type: string }
+                  token: { type: string, example: "LongTokenString" }
         '401':
           description: Wrong password/username
           content:
@@ -77,13 +114,21 @@ paths:
               schema:
                 type: object
                 properties:
-                  id: { type: integer }
-                  username: { type: string }
-                  email: { type: string, format: email }
-                  default_destination_id: { type: integer }
-                  default_destination_name: { type: string }
+                  id: { type: integer, example: 8 }
+                  username: { type: string, example: "User 1" }
+                  email: { type: string, format: email, example: "User1@example.com" }
+                  default_destination_id: { type: integer, example: 4 }
+                  default_destination_name: { type: string, example: "Example Destination 4" }
         '401': 
           description: Error, user not logged in
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string }
+        '403':
+          description: Unauthorized, not logged in
           content:
             application/json:
               schema: 
@@ -102,9 +147,9 @@ paths:
                 type: object
                 required: [username, password, email]
                 properties:
-                  username: { type: string }
-                  password: { type: string, format: password }
-                  email: { type: string, format: email }
+                  username: { type: string, example: "User 1" }
+                  password: { type: string, format: password, example: "Password123!" }
+                  email: { type: string, format: email, example: "User1@example.com" }
       responses:
         '201':
           description: User registered successfully
@@ -113,10 +158,10 @@ paths:
               schema:
                 type: object
                 properties: 
-                  id: { type: integer }
-                  username: { type: string }
-                  email: { type: string, format: email }
-                  default_destination_id: { type: integer }
+                  id: { type: integer, example: 8 }
+                  username: { type: string, example: "User 1" }
+                  email: { type: string, format: email, example: "User1@example.com" }
+                  default_destination_id: { type: integer, example: 4 }
         '400':
           description: Missing values
           content:
@@ -154,7 +199,7 @@ paths:
                 schema:
                   type: object
                   properties: 
-                    token: { type: string }
+                    token: { type: string, example: "LongTokenString" }
         '401': 
           description: Error, user missing refresh token, or other values missing
           content:
@@ -190,9 +235,9 @@ paths:
             schema: 
               type: object
               properties:
-                username: { type: string }
-                email: { type: string, format: email }
-                default_destination_id: { type: integer }
+                username: { type: string, example: "User 1 edited" }
+                email: { type: string, format: email, example: "User1Edited@example.com" }
+                default_destination_id: { type: integer, example: 5 }
       responses:
         '200':
           description: User's settings updated successfully
@@ -201,10 +246,10 @@ paths:
               schema:
                 type: object
                 properties:
-                  id: { type: integer }
-                  username: { type: string }
-                  email: { type: string, format: email }
-                  default_destination_id: { type: integer }
+                  id: { type: integer, example: 8 }
+                  username: { type: string, example: "User 1 edited" }
+                  email: { type: string, format: email, example: "User1Edited@example.com" }
+                  default_destination_id: { type: integer, example: 5 }
         '409':
           description: Username or email already taken
           content:
@@ -215,6 +260,123 @@ paths:
                   error: { type: string }
         '404':
           description: Destination with given id not found
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string }
+        '403':
+          description: Unauthorized, not logged in
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string }
+  /api/auth/settings/change-password:
+    patch:
+      tags: [Auth/Users]
+      summary: Allows the user to change their password
+      security: [{ bearerAuth: [] }]
+      requestBody: 
+        required: true
+        content:
+          application/json:
+            schema: 
+              type: object
+              properties:
+                old_password: { type: string, format: password, example: "Password123!" }
+                new_password: { type: string, format: password, example: "Password1234!" }
+      responses:
+        '204':
+          description: Password changed successfully
+        '400':
+          description: Inputted same password or the given password doesn't match requirements
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string }
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string }
+        '403':
+          description: Unauthorized, not logged in
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string }
+  /api/auth/settings/delete-account:
+    delete:
+      tags: [Auth/Users]
+      summary: Deletes the current user's account
+      security: [{ bearerAuth: [] }]
+      responses:
+        '204':
+          description: User deleted successfully
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string }
+        '403':
+          description: Unauthorized, not logged in
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string }
+  /api/destinations/add-destination:
+    post:
+      tags: [Destinations]
+      summary: Adds a new destination
+      security: [{ bearerAuth: [] }]
+      requestBody: 
+        required: true
+        content:
+          application/json:
+            schema: 
+              type: object
+              properties:
+                destination_name: { type: string, example: "New Destination" }
+                lon: { type: number, format: float, example: 24.9821 }
+                lat: { type: number, format: float, example: 21.9287 }
+      responses:
+        '201':
+          description: Destination added successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: { type: integer, example: 1 }
+                  destination_name: { type: string, example: "New Destination" }
+                  lon: { type: number, format: float, example: 24.9821 }
+                  lat: { type: number, format: float, example: 21.9287 }
+                  user_id: { type: integer, example: 8 }
+        '403':
+          description: Unauthorized, not logged in
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string }
+        '409':
+          description: The given destination already exists for the user
           content:
             application/json:
               schema: 
