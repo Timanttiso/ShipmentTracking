@@ -45,6 +45,7 @@ shipsRouter.get('/ship/:id', auth.authenticationRequired, async (request, respon
     }
 })
 
+// Returns all ships that are in the database but the user does not follow
 shipsRouter.get('/unfollowed', auth.authenticationRequired, async (request, response, next) => {
     try{
         const unFollowedShips = await ShipService.GetNonFollowedShips(request.user.id)
