@@ -84,7 +84,7 @@ paths:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
+                  error: { type: string, example: "Väärä käyttäjänimi tai salasana" }
         '403':
           description: Already logged in
           content:
@@ -92,7 +92,7 @@ paths:
               schema:  
                 type: object
                 properties:
-                  error: { type: string }
+                  error: { type: string, example: "Olet jo kirjautunut sisään" }
         '429':
           description: Too many log in attempts
           content:
@@ -119,22 +119,14 @@ paths:
                   email: { type: string, format: email, example: "User1@example.com" }
                   default_destination_id: { type: integer, example: 4, nullable: true }
                   default_destination_name: { type: string, example: "Example Destination 4", nullable: true }
-        '401': 
-          description: Error, user not logged in
-          content:
-            application/json:
-              schema: 
-                type: object
-                properties:
-                  error: { type: string }
-        '403':
+        '401':
           description: Unauthorized, not logged in
           content:
             application/json:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
+                  error: { type: string, example: "Virheellinen tai vanhentunut token" }
   /api/auth/register:
     post:
       tags: [Auth/Users]
@@ -163,13 +155,13 @@ paths:
                   email: { type: string, format: email, example: "User1@example.com" }
                   default_destination_id: { type: integer, example: 4, nullable: true }
         '400':
-          description: Missing values
+          description: Missing values or password does not meet requirements
           content:
             application/json:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
+                  error: { type: string, example: "Käyttäjänimi, sähköposti ja salasana vaaditaan." }
         '403':
           description: Unauthorized, already logged in
           content:
@@ -177,7 +169,7 @@ paths:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
+                  error: { type: string, example: "Olet jo kirjautunut sisään" }
         '409':
           description: Username or email already taken
           content:
@@ -185,7 +177,7 @@ paths:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
+                  error: { type: string, example: "Sähköposti on jo käytössä" }
   /api/auth/refresh:
     post:
       tags: [Auth/Users]
@@ -207,7 +199,7 @@ paths:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
+                  error: { type: string, example: "Virheellinen refresh token" }
   /api/auth/logout:
     post:
       tags: [Auth/Users]
@@ -222,7 +214,7 @@ paths:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
+                  error: { type: string, example: "Refresh tokenia ei löydetty tietokannasta" }
   /api/auth/settings:
     patch:
       tags: [Auth/Users]
@@ -257,7 +249,7 @@ paths:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
+                  error: { type: string, example: "Tämä käyttäjänimi on jo käytössä" }
         '404':
           description: Destination with given id not found
           content:
@@ -265,15 +257,15 @@ paths:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
-        '403':
+                  error: { type: string, example: "Päämäärää ei löydetty" }
+        '401':
           description: Unauthorized, not logged in
           content:
             application/json:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
+                  error: { type: string, example: "Virheellinen tai vanhentunut token" }
   /api/auth/settings/change-password:
     patch:
       tags: [Auth/Users]
@@ -299,7 +291,7 @@ paths:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
+                  error: { type: string, example: "Väärä salasana" }
         '404':
           description: User not found
           content:
@@ -307,15 +299,15 @@ paths:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
-        '403':
+                  error: { type: string, example: "Käyttäjää ei löydetty" }
+        '401':
           description: Unauthorized, not logged in
           content:
             application/json:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
+                  error: { type: string, example: "Virheellinen tai vanhentunut token" }
   /api/auth/settings/delete-account:
     delete:
       tags: [Auth/Users]
@@ -331,15 +323,15 @@ paths:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
-        '403':
+                  error: { type: string, example: "Käyttäjää ei löydetty" }
+        '401':
           description: Unauthorized, not logged in
           content:
             application/json:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
+                  error: { type: string, example: "Virheellinen tai vanhentunut token" }
   /api/destinations/add-destination:
     post:
       tags: [Destinations]
@@ -369,14 +361,14 @@ paths:
                   lon: { type: number, format: float, example: 24.9821 }
                   lat: { type: number, format: float, example: 21.9287 }
                   user_id: { type: integer, example: 8 }
-        '403':
+        '401':
           description: Unauthorized, not logged in
           content:
             application/json:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
+                  error: { type: string, example: "Virheellinen tai vanhentunut token" }
         '409':
           description: The given destination already exists for the user
           content:
@@ -384,7 +376,7 @@ paths:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
+                  error: { type: string, example: "Tämä sijainti on jo olemassa" }
   /api/destinations/:
     get:
       tags: [Destinations]
@@ -403,6 +395,14 @@ paths:
                   lon: { type: number, format: float, example: 24.9821 }
                   lat: { type: number, format: float, example: 21.9287 }
                   user_id: { type: integer, example: 8 }
+        '401':
+          description: Unauthorized, not logged in
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string, example: "Virheellinen tai vanhentunut token" }
   /api/destinations/destination/{id}:
     parameters:
       - name: id
@@ -435,7 +435,15 @@ paths:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
+                  error: { type: string, example: "Sijaintia ei löytynyt" }
+        '401':
+          description: Unauthorized, not logged in
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string, example: "Virheellinen tai vanhentunut token" }
     patch:
       tags: [Destinations]
       summary: Updates a single destination based on id
@@ -470,7 +478,15 @@ paths:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
+                  error: { type: string, example: "Sijaintia ei löytynyt" }
+        '401':
+          description: Unauthorized, not logged in
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string, example: "Virheellinen tai vanhentunut token" }
     delete:
       tags: [Destinations]
       summary: Deletes a single destination based on id
@@ -485,7 +501,15 @@ paths:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
+                  error: { type: string, example: "Sijaintia ei löytynyt" }
+        '401':
+          description: Unauthorized, not logged in
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string, example: "Virheellinen tai vanhentunut token" }
   /api/ships/add-ship:
     post:
       tags: [Ships]
@@ -522,7 +546,15 @@ paths:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
+                  error: { type: string, example: "Seuraat jo tätä laivaa" }
+        '401':
+          description: Unauthorized, not logged in
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string, example: "Virheellinen tai vanhentunut token" }
   /api/ships/:
     get:
       tags: [Ships]
@@ -543,6 +575,14 @@ paths:
                     lon: { type: number, format: float, example: 24.9821, nullable: true }
                     lat: { type: number, format: float, example: 21.9287, nullable: true }
                     updated_at: { type: string, format: date-time, nullable: true, example: "2026-11-19T10:12:06.000Z" }
+          '401':
+            description: Unauthorized, not logged in
+            content:
+              application/json:
+                schema: 
+                  type: object
+                  properties:
+                    error: { type: string, example: "Virheellinen tai vanhentunut token" }
   /api/ships/ship/{id}:
     parameters:
       - name: id
@@ -577,7 +617,15 @@ paths:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
+                  error: { type: string, example: "Laivaa ei löydetty" }
+        '401':
+          description: Unauthorized, not logged in
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string, example: "Virheellinen tai vanhentunut token" }
     patch:
       tags: [Ships]
       summary: Updates ship information
@@ -613,7 +661,7 @@ paths:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
+                  error: { type: string, example: "Laivaa ei löydetty" }
         '409':
           description: The user already follows the ship with the given new MMSI
           content:
@@ -621,7 +669,15 @@ paths:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
+                  error: { type: string, example: "Seuraat jo tätä laivaa" }
+        '401':
+          description: Unauthorized, not logged in
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string, example: "Virheellinen tai vanhentunut token" }
   /api/ships/unfollowed:
     get:
       tags: [Ships]
@@ -642,6 +698,14 @@ paths:
                   lon: { type: number, format: float, example: 24.9821, nullable: true }
                   lat: { type: number, format: float, example: 21.9287, nullable: true }
                   updated_at: { type: string, format: date-time, nullable: true, example: "2026-11-19T10:12:06.000Z" }
+        '401':
+          description: Unauthorized, not logged in
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string, example: "Virheellinen tai vanhentunut token" }
   /api/ships/unfollow/{id}:
     parameters:
       - name: id
@@ -664,7 +728,15 @@ paths:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
+                  error: { type: string, example: "Laivaa ei löydetty" }
+        '401':
+          description: Unauthorized, not logged in
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string, example: "Virheellinen tai vanhentunut token" }
   /api/shipments/add-shipment:
     post:
       tags: [Shipments]
@@ -706,7 +778,7 @@ paths:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
+                  error: { type: string, example: "Odotettu saapumisaika ei voi olla menneisyydessä" }
         '404':
           description: Ship or destination not found
           content:
@@ -714,15 +786,15 @@ paths:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
-        '403':
+                  error: { type: string, example: "Laivaa ei löydetty" }
+        '401':
           description: Unauthorized, not logged in
           content:
             application/json:
               schema: 
                 type: object
                 properties:
-                  error: { type: string }
+                  error: { type: string, example: "Virheellinen tai vanhentunut token" }
   /api/shipments/:
     get:
       tags: [Shipments]
@@ -754,6 +826,14 @@ paths:
                   lat: { type: number, format: float, example: 21.9287 }
                   ship_updated_at: { type: string, format: date-time, example: "2026-11-19T10:12:06.000Z" }
                   distance_km: { type: number, format: float, example: 200.24 }
+        '401':
+          description: Unauthorized, not logged in
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string, example: "Virheellinen tai vanhentunut token" }
 
 
 components:
