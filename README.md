@@ -123,6 +123,7 @@ The terminal will display where the frontend started running and you can open th
 |GET     |  /api/shipments/                     |Retrieves all shipments for the current user                    |
 |GET     |  /api/shipments/status/:status       |Retrieves all shipments for the current user by status          |
 |GET     |  /api/shipments/shipment/:id         |Retrieves a specific status                                     |
+|GET     |  /api/shipments/distance             |Gets distance to target from ship for all shipments             |
 |POST    |  /api/shipments/add-shipment         |Adds a shipment for the current user                            |
 |PATCH   |  /api/shipments/shipment/:id         |Updates a specific shipment's info                              |
 |PATCH   |  /api/shipments/shipment/status/:id  |Updates a specific shipment's status                            |
@@ -269,6 +270,6 @@ For this project we have made a simple backend CI pipeline that is used for test
 
 ### Backend swagger openapi documentation
 
-The API contains swagger style openapi documentation. The documentation contains detailed information about the endpoints that the API exposes. From the documentation you are able to try to use the endpoints and make requests to the endpoint to see how they respond. You can access the swagger openapi documentation by running the API in development mode and going to the following address: ***http://localhost:3001/api/docs***. To use the authentication required endpoints you will have to login first and set the received token in the authentication scheme. To access them you will have to click the lock icon in the UI.
+The API contains swagger style openapi documentation. The documentation contains detailed information about the endpoints that the API exposes. From the documentation you are able to try to use the endpoints and make requests to the endpoint to see how they respond. You can access the swagger openapi documentation by running the API in development mode and going to the following address: ***http://localhost:3001/api/docs***. To use the authentication required endpoints you will have to login first and set the received token in the authentication scheme. To access them you will have to click the lock icon in the UI. This menu will also allow you to "log out", which will remove your token and you can for example log back in or create new accounts. The current version of the swagger documentation contains an automatic script that automatically logs you in when you use the log in endpoint.
 
 ---
