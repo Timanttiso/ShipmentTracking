@@ -752,8 +752,8 @@ paths:
               properties:
                 shipment_name: { type: string, example: "New Shipment" }
                 eta: { type: string, format: date-time, example: "2026-11-19T10:12:06.000Z" }
-                destination_id: { type: integer }
-                ship_id: { type: integer }
+                destination_id: { type: integer, example: 1 }
+                ship_id: { type: integer, example: 1 }
       responses:
         '201':
           description: Shipment added successfully
@@ -834,8 +834,205 @@ paths:
                 type: object
                 properties:
                   error: { type: string, example: "Virheellinen tai vanhentunut token" }
-
-
+  /api/shipments/status/{status}:
+    parameters:
+      - name: status
+        in: path
+        required: true
+        description: Status. 1 = In Transit, 2 = Arrived, 3 = Late
+        schema:
+        type: integer
+    get:
+      tags: [Shipments]
+      summary: Gets all shipments for the user with a specific status
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Shipments fetched successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: { type: integer, example: 1 }
+                  shipment_name: { type: string, example: "New Shipment" }
+                  eta: { type: string, format: date-time, example: "2026-11-19T10:12:06.000Z" }
+                  status: { type: integer, example: 1 }
+                  user_id: { type: integer, example: 8 }
+                  created_at: { type: string, format: date-time, example: "2026-11-19T10:12:06.000Z" }
+                  updated_at: { type: string, format: date-time, example: "2026-11-19T10:12:06.000Z" }
+                  destination_id: { type: integer, example: 1 }
+                  ship_id: { type: integer, example: 1 }
+                  destination_name: { type: string, example: "New Destination" }
+                  destination_lon: { type: number, format: float, example: 24.9821 }
+                  destination_lat: { type: number, format: float, example: 21.9287 }
+                  ship_name: { type: string, example: "NEWSHIP", nullable: true }
+                  mmsi: { type: string, example: "230000001" }
+                  lon: { type: number, format: float, example: 24.9821 }
+                  lat: { type: number, format: float, example: 21.9287 }
+                  ship_updated_at: { type: string, format: date-time, example: "2026-11-19T10:12:06.000Z" }
+                  distance_km: { type: number, format: float, example: 200.24 }
+        '401':
+          description: Unauthorized, not logged in
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string, example: "Virheellinen tai vanhentunut token" }
+        '400':
+          description: Validation failed
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string, example: "Väärä tila" }
+  /api/shipments/shipment/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Shipment identifier
+        schema:
+        type: integer
+    get:
+      tags: [Shipments]
+      summary: Gets a specific shipment based on the id
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Shipment fetched successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: { type: integer, example: 1 }
+                  shipment_name: { type: string, example: "New Shipment" }
+                  eta: { type: string, format: date-time, example: "2026-11-19T10:12:06.000Z" }
+                  status: { type: integer, example: 1 }
+                  user_id: { type: integer, example: 8 }
+                  created_at: { type: string, format: date-time, example: "2026-11-19T10:12:06.000Z" }
+                  updated_at: { type: string, format: date-time, example: "2026-11-19T10:12:06.000Z" }
+                  destination_id: { type: integer, example: 1 }
+                  ship_id: { type: integer, example: 1 }
+                  destination_name: { type: string, example: "New Destination" }
+                  destination_lon: { type: number, format: float, example: 24.9821 }
+                  destination_lat: { type: number, format: float, example: 21.9287 }
+                  ship_name: { type: string, example: "NEWSHIP", nullable: true }
+                  mmsi: { type: string, example: "230000001" }
+                  lon: { type: number, format: float, example: 24.9821 }
+                  lat: { type: number, format: float, example: 21.9287 }
+                  ship_updated_at: { type: string, format: date-time, example: "2026-11-19T10:12:06.000Z" }
+                  distance_km: { type: number, format: float, example: 200.24 }
+        '401':
+          description: Unauthorized, not logged in
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string, example: "Lähetystä ei löydetty" }
+        '404':
+          description: Shipment was not found with the given id
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string, example: "Väärä tila" }
+    patch:
+      tags: [Shipments]
+      summary: Updates a shipment based on id
+      security: [{ bearerAuth: [] }]
+      requestBody: 
+        required: true
+        content:
+          application/json:
+            schema: 
+              type: object
+              properties:
+                shipment_name: { type: string, example: "New Shipment" }
+                eta: { type: string, format: date-time, example: "2026-11-19T10:12:06.000Z" }
+                destination_id: { type: integer, example: 1 }
+                ship_id: { type: integer, example: 1 }
+      responses:
+        '200':
+          description: Shipment updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: { type: integer, example: 1 }
+                  shipment_name: { type: string, example: "New Shipment" }
+                  eta: { type: string, format: date-time, example: "2026-11-19T10:12:06.000Z" }
+                  status: { type: integer, example: 1 }
+                  user_id: { type: integer, example: 8 }
+                  created_at: { type: string, format: date-time, example: "2026-11-19T10:12:06.000Z" }
+                  updated_at: { type: string, format: date-time, example: "2026-11-19T10:12:06.000Z" }
+                  destination_id: { type: integer, example: 1 }
+                  ship_id: { type: integer, example: 1 }
+                  destination_name: { type: string, example: "New Destination" }
+                  destination_lon: { type: number, format: float, example: 24.9821 }
+                  destination_lat: { type: number, format: float, example: 21.9287 }
+                  ship_name: { type: string, example: "NEWSHIP", nullable: true }
+                  mmsi: { type: string, example: "230000001" }
+                  lon: { type: number, format: float, example: 24.9821 }
+                  lat: { type: number, format: float, example: 21.9287 }
+                  ship_updated_at: { type: string, format: date-time, example: "2026-11-19T10:12:06.000Z" }
+                  distance_km: { type: number, format: float, example: 200.24 }
+        '401':
+          description: Unauthorized, not logged in
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string, example: "Lähetystä ei löydetty" }
+        '400':
+          description: Failed validation
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string, example: "Odotettu saapumisaika ei voi olla menneisyydessä" }
+        '404':
+          description: Ship or destination not found
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string, example: "Laivaa ei löydetty" }
+  /api/shipments/distance:
+    get:
+      tags: [Shipments]
+      summary: Gets the distance between a shipment's ship and destination in km
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Distances calculated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  shipment_id: { type: integer, example: 1 }
+                  user_id: { type: integer, example: 8 }
+                  mmsi: { type: string, example: "230000001" }
+                  distance_km: { type: number, format: float, example: 200.24 }
+        '401':
+          description: Unauthorized, not logged in
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  error: { type: string, example: "Lähetystä ei löydetty" }
+          
 components:
   securitySchemes:
     bearerAuth:
