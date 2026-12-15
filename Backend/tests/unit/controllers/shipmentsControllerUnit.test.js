@@ -3,6 +3,7 @@ import supertest from 'supertest'
 import express from 'express'
 import middleware from '../../../utils/middleware.js'
 import cookieParser from 'cookie-parser'
+import { Status } from '../../../utils/Status.js'
 
 // Mocks the authentication middleware with relevant values
 vi.doMock('../../../utils/auth.js', async (importOriginal) => {
@@ -73,7 +74,7 @@ describe('Shipments controller unit tests', () => {
             id: 1,
             shipment_name: 'UnitTestShipment',
             eta: input.eta,
-            status: 1,
+            status: Status.In_Transit,
             user_id: 8,
             created_at: Date.now(),
             updated_at: null,
@@ -103,7 +104,7 @@ describe('Shipments controller unit tests', () => {
                 id: 1,
                 shipment_name: 'UnitTestShipment1',
                 eta: eta,
-                status: 1,
+                status: Status.In_Transit,
                 user_id: 8,
                 created_at: Date.now(),
                 updated_at: null,
@@ -120,7 +121,7 @@ describe('Shipments controller unit tests', () => {
                 id: 2,
                 shipment_name: 'UnitTestShipment2',
                 eta: eta,
-                status: 1,
+                status: Status.In_Transit,
                 user_id: 8,
                 created_at: Date.now(),
                 updated_at: null,
@@ -156,7 +157,7 @@ describe('Shipments controller unit tests', () => {
                 id: 1,
                 shipment_name: 'UnitTestShipment1',
                 eta: eta,
-                status: 2,
+                status: Status.Arrived,
                 user_id: 8,
                 created_at: Date.now(),
                 updated_at: null,
@@ -173,7 +174,7 @@ describe('Shipments controller unit tests', () => {
                 id: 3,
                 shipment_name: 'UnitTestShipment3',
                 eta: eta,
-                status: 2,
+                status: Status.Arrived,
                 user_id: 8,
                 created_at: Date.now(),
                 updated_at: null,
@@ -208,7 +209,7 @@ describe('Shipments controller unit tests', () => {
             id: 3,
             shipment_name: 'UnitTestShipment3',
             eta: eta,
-            status: 2,
+            status: Status.Arrived,
             user_id: 8,
             created_at: Date.now(),
             updated_at: null,
@@ -247,7 +248,7 @@ describe('Shipments controller unit tests', () => {
             id: 3,
             shipment_name: 'UnitTestShipment3Edited',
             eta: eta,
-            status: 2,
+            status: Status.Arrived,
             user_id: 8,
             created_at: Date.now(),
             updated_at: null,
@@ -282,7 +283,7 @@ describe('Shipments controller unit tests', () => {
             id: 1,
             shipment_name: 'UnitTestShipment1',
             eta: eta,
-            status: 2,
+            status: Status.Arrived,
             user_id: 8,
             created_at: Date.now(),
             updated_at: null,
@@ -294,14 +295,14 @@ describe('Shipments controller unit tests', () => {
 
         const response = await api
             .patch('/api/shipments/shipment/status/1')
-            .send({ status: 2 })
+            .send({ status: Status.Arrived })
             .expect(200)
             .expect('Content-Type', /application\/json/)
 
         expect(response.body).toEqual(output)
 
         expect(ShipmentService.UpdateShipmentStatus).toHaveBeenCalledOnce()
-        expect(ShipmentService.UpdateShipmentStatus).toHaveBeenCalledWith('1', 8, { status: 2 })
+        expect(ShipmentService.UpdateShipmentStatus).toHaveBeenCalledWith('1', 8, { status: Status.Arrived })
     }),
 
     test('Delete a shipment', async () => {

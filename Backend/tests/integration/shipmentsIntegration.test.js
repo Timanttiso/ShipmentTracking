@@ -3,6 +3,7 @@ import supertest from 'supertest'
 import app from '../../app.js'
 import db from '../../db/db.js'
 import { createTestUser } from '../helpers/authHelper.js'
+import { Status } from '../../utils/Status.js'
 
 const api = supertest(app)
 
@@ -142,14 +143,14 @@ describe('Shipment integration tests', async () => {
         const response = await api
             .patch(`/api/shipments/shipment/status/${shipmentInDb.id}`)
             .set('Authorization', `Bearer ${token}`)
-            .send({ status:2 })
+            .send({ status:Status.Arrived })
             .expect('Content-Type', /application\/json/)
             .expect(200)
 
         expect(response.body[0].shipment_name).toBe(shipment2.shipment_name)
         expect(response.body[0].eta).toBe(shipment2.eta)
         expect(response.body[0].destination_id).toBe(shipment2.destination_id)
-        expect(response.body[0].status).toBe(2)
+        expect(response.body[0].status).toBe(Status.Arrived)
         expect(response.body[0].ship_id).toBe(shipment2.ship_id)
         expect(response.body[0].user_id).toBe(user.id)
     }),

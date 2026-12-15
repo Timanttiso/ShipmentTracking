@@ -1,4 +1,5 @@
 import db from '../db/db.js'
+import { Status } from '../utils/Status.js'
 
 // Calculates the distance between two lon/lat points in km
 const Haversine_km = `
@@ -93,7 +94,7 @@ const Shipment = {
         return dbConn('shipments as s')
             .join('ships as sh', 's.ship_id', 'sh.id')
             .join('destinations as d', 's.destination_id', 'd.id')
-            .whereIn('s.status', [1, 3])
+            .whereIn('s.status', [Status.In_Transit, Status.Late])
             .whereNotNull('sh.lat')
             .whereNotNull('sh.lon')
             .select(
@@ -108,7 +109,7 @@ const Shipment = {
         const arrivedIds = dbConn('shipments as s')
             .join('ships as sh', 's.ship_id', 'sh.id')
             .join('destinations as d', 's.destination_id', 'd.id')
-            .whereIn('s.status', [1, 3])
+            .whereIn('s.status', [Status.In_Transit, Status.In_Transit])
             .whereNotNull('sh.lat')
             .whereNotNull('sh.lon')
             .whereRaw(`${Haversine_km} <= 5`)
@@ -116,8 +117,8 @@ const Shipment = {
 
         return dbConn('shipments')
             .whereIn('id', arrivedIds)
-            .whereIn('status', [1, 3])
-            .update({ status: 2 })
+            .whereIn('status', [Status.In_Transit, Status.Late])
+            .update({ status: Status.Arrived })
             .returning('*')
     },
 
@@ -127,7 +128,7 @@ const Shipment = {
         const lateIds = dbConn('shipments as s')
             .join('ships as sh', 's.ship_id', 'sh.id')
             .join('destinations as d', 's.destination_id', 'd.id')
-            .where('s.status', 1)
+            .where('s.status', Status.In_Transit)
             .whereNotNull('sh.lat')
             .whereNotNull('sh.lon')
             .whereRaw(`${Haversine_km} > 5`)
@@ -136,8 +137,8 @@ const Shipment = {
 
         return dbConn('shipments')
             .whereIn('id', lateIds)
-            .where('status', 1)
-            .update({ status: 3 })
+            .where('status', Status.In_Transit)
+            .update({ status: Status.Late })
             .returning('*')
     }
 }

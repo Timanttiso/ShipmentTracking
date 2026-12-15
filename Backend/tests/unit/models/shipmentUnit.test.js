@@ -1,6 +1,7 @@
 import { describe, test, expect, beforeEach, afterAll } from "vitest";
 import db from "../../../db/db.js";
 import Shipment from "../../../models/shipment.js";
+import { Status } from "../../../utils/Status.js";
 
 let user, user2, destination, ship, ship2, user_ship, user_ship2
 
@@ -27,7 +28,7 @@ describe('Shipment model unit tests', () => {
         const input = {
             shipment_name: 'UnitTestShipment',
             eta: eta,
-            status: 1,
+            status: Status.In_Transit,
             user_id: user.id,
             destination_id: destination.id,
             ship_id: ship.id
@@ -47,7 +48,7 @@ describe('Shipment model unit tests', () => {
         const input1 = {
             shipment_name: 'UnitTestShipment1',
             eta: eta,
-            status: 1,
+            status: Status.In_Transit,
             user_id: user.id,
             destination_id: destination.id,
             ship_id: ship.id
@@ -55,7 +56,7 @@ describe('Shipment model unit tests', () => {
         const input2 = {
             shipment_name: 'UnitTestShipment2',
             eta: eta,
-            status: 1,
+            status: Status.In_Transit,
             user_id: user2.id,
             destination_id: destination.id,
             ship_id: ship.id
@@ -63,7 +64,7 @@ describe('Shipment model unit tests', () => {
         const input3 = {
             shipment_name: 'UnitTestShipment3',
             eta: eta,
-            status: 1,
+            status: Status.In_Transit,
             user_id: user.id,
             destination_id: destination.id,
             ship_id: ship.id
@@ -108,7 +109,7 @@ describe('Shipment model unit tests', () => {
         const input1 = {
             shipment_name: 'UnitTestShipment1',
             eta: eta,
-            status: 2,
+            status: Status.Arrived,
             user_id: user.id,
             destination_id: destination.id,
             ship_id: ship.id
@@ -116,7 +117,7 @@ describe('Shipment model unit tests', () => {
         const input2 = {
             shipment_name: 'UnitTestShipment2',
             eta: eta,
-            status: 1,
+            status: Status.In_Transit,
             user_id: user2.id,
             destination_id: destination.id,
             ship_id: ship.id
@@ -124,7 +125,7 @@ describe('Shipment model unit tests', () => {
         const input3 = {
             shipment_name: 'UnitTestShipment3',
             eta: eta,
-            status: 1,
+            status: Status.In_Transit,
             user_id: user.id,
             destination_id: destination.id,
             ship_id: ship.id
@@ -132,7 +133,7 @@ describe('Shipment model unit tests', () => {
         const input4 = {
             shipment_name: 'UnitTestShipment4',
             eta: eta,
-            status: 2,
+            status: Status.Arrived,
             user_id: user.id,
             destination_id: destination.id,
             ship_id: ship.id
@@ -143,7 +144,7 @@ describe('Shipment model unit tests', () => {
         await Shipment.add(input3)
         await Shipment.add(input4)
 
-        const result = await Shipment.getAllForUserByStatus(user.id, 2)
+        const result = await Shipment.getAllForUserByStatus(user.id, Status.Arrived)
 
         expect(result[0].id).toBeDefined()
         expect(result[0].shipment_name).toEqual(input1.shipment_name)
@@ -178,7 +179,7 @@ describe('Shipment model unit tests', () => {
         const input1 = {
             shipment_name: 'UnitTestShipment1',
             eta: eta,
-            status: 2,
+            status: Status.Arrived,
             user_id: user.id,
             destination_id: destination.id,
             ship_id: ship.id
@@ -186,7 +187,7 @@ describe('Shipment model unit tests', () => {
         const input2 = {
             shipment_name: 'UnitTestShipment2',
             eta: eta,
-            status: 1,
+            status: Status.In_Transit,
             user_id: user2.id,
             destination_id: destination.id,
             ship_id: ship.id
@@ -194,7 +195,7 @@ describe('Shipment model unit tests', () => {
         const input3 = {
             shipment_name: 'UnitTestShipment3',
             eta: eta,
-            status: 1,
+            status: Status.In_Transit,
             user_id: user.id,
             destination_id: destination.id,
             ship_id: ship.id
@@ -225,7 +226,7 @@ describe('Shipment model unit tests', () => {
         const input = {
             shipment_name: 'UnitTestShipment',
             eta: eta,
-            status: 1,
+            status: Status.In_Transit,
             user_id: user.id,
             destination_id: destination.id,
             ship_id: ship.id
@@ -261,14 +262,14 @@ describe('Shipment model unit tests', () => {
         const input = {
             shipment_name: 'UnitTestShipment',
             eta: eta,
-            status: 1,
+            status: Status.In_Transit,
             user_id: user.id,
             destination_id: destination.id,
             ship_id: ship.id
         }
 
         const updateInput = {
-            status: 2
+            status: Status.Arrived
         }
 
         const shipmentToUpdate = await Shipment.add(input)
@@ -296,7 +297,7 @@ describe('Shipment model unit tests', () => {
         const input = {
             shipment_name: 'UnitTestShipment',
             eta: eta,
-            status: 1,
+            status: Status.In_Transit,
             user_id: user.id,
             destination_id: destination.id,
             ship_id: ship.id
@@ -319,7 +320,7 @@ describe('Shipment model unit tests', () => {
         const input = {
             shipment_name: 'UnitTestShipment',
             eta: eta,
-            status: 1,
+            status: Status.In_Transit,
             user_id: user.id,
             destination_id: destination.id,
             ship_id: ship.id
@@ -335,13 +336,13 @@ describe('Shipment model unit tests', () => {
     }),
 
     test('Mark late shipments as late status (3) and check they updated', async () => {
-        const [LateShipment1] = await db('shipments').insert({ shipment_name: 'Late Unit Test Shipment 1', eta: lateEta, status: 1, user_id: user.id, destination_id: destination.id, ship_id: ship.id }).returning('*')
-        const [LateShipment2] = await db('shipments').insert({ shipment_name: 'Late Unit Test Shipment 2', eta: lateEta, status: 1, user_id: user.id, destination_id: destination.id, ship_id: ship2.id }).returning('*')
-        await db('shipments').insert({ shipment_name: 'On Time Unit Test Shipment', eta: eta, status: 1, user_id: user.id, destination_id: destination.id, ship_id: ship.id })
+        const [LateShipment1] = await db('shipments').insert({ shipment_name: 'Late Unit Test Shipment 1', eta: lateEta, status: Status.In_Transit, user_id: user.id, destination_id: destination.id, ship_id: ship.id }).returning('*')
+        const [LateShipment2] = await db('shipments').insert({ shipment_name: 'Late Unit Test Shipment 2', eta: lateEta, status: Status.In_Transit, user_id: user.id, destination_id: destination.id, ship_id: ship2.id }).returning('*')
+        await db('shipments').insert({ shipment_name: 'On Time Unit Test Shipment', eta: eta, status: Status.In_Transit, user_id: user.id, destination_id: destination.id, ship_id: ship.id })
 
         await Shipment.markLate()
 
-        const results = await Shipment.getAllForUserByStatus(user.id, 3)
+        const results = await Shipment.getAllForUserByStatus(user.id, Status.Late)
 
         expect(results[0].shipment_name).toBe(LateShipment1.shipment_name)
         expect(results[0].eta).toBeDefined()
@@ -355,16 +356,16 @@ describe('Shipment model unit tests', () => {
         // About 111.19km away from the destination, so pretty far
         const [farShip] = await db('ships').insert({ ship_name: 'FARSHIP', mmsi: '230000003', lon: 0.00, lat: 1.00}).returning('*')
         const [farShipLink] = await db('user_ships').insert({ user_id: user.id, ship_id: farShip.id, ship_nickname: 'Far Ship'}).returning('*')
-        const [farShipment] = await db('shipments').insert({ shipment_name: 'Far away unit test shipment', eta: eta, status: 1, user_id: user.id, destination_id: distanceTestDestination.id, ship_id: farShip.id }).returning('*')
+        const [farShipment] = await db('shipments').insert({ shipment_name: 'Far away unit test shipment', eta: eta, status: Status.In_Transit, user_id: user.id, destination_id: distanceTestDestination.id, ship_id: farShip.id }).returning('*')
 
         //About 1.11 km away from the test destination, which should be in the 5 km radius to be marked as arrived
         const [nearShip] = await db('ships').insert({ ship_name: 'NEARSHIP', mmsi: '230000004', lon: 0.00, lat: 0.01}).returning('*')
         const [nearShipLink] = await db('user_ships').insert({ user_id: user.id, ship_id: nearShip.id, ship_nickname: 'Near Ship'}).returning('*')
-        const [nearShipment] = await db('shipments').insert({ shipment_name: 'Near unit test shipment', eta: eta, status: 1, user_id: user.id, destination_id: distanceTestDestination.id, ship_id: nearShip.id }).returning('*')
+        const [nearShipment] = await db('shipments').insert({ shipment_name: 'Near unit test shipment', eta: eta, status: Status.In_Transit, user_id: user.id, destination_id: distanceTestDestination.id, ship_id: nearShip.id }).returning('*')
 
         await Shipment.markArrived()
 
-        const results = await Shipment.getAllForUserByStatus(user.id, 2)
+        const results = await Shipment.getAllForUserByStatus(user.id, Status.Arrived)
 
         expect(results.length).toBe(1)
         expect(results[0].shipment_name).toBe(nearShipment.shipment_name)

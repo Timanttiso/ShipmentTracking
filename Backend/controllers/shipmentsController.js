@@ -3,6 +3,7 @@ import ShipmentService from '../services/shipmentService.js'
 import auth from '../utils/auth.js'
 import { z } from 'zod'
 import { validate } from '../utils/validate.js'
+import { Status } from '../utils/Status.js'
 
 const shipmentsRouter = express.Router()
 
@@ -47,7 +48,7 @@ shipmentsRouter.get('/status/:status', auth.authenticationRequired, async(reques
     try{
         const { status } = request.params
 
-        if(status != 1 && status != 2 && status != 3){
+        if(status != Status.In_Transit && status != Status.Arrived && status != Status.Late){
             return response.status(400).json({ error: 'Väärä tila'})
         } 
         const shipments = await ShipmentService.GetAllShipmentsForUserByStatus(request.user.id, status)
@@ -142,7 +143,7 @@ shipmentsRouter.patch('/shipment/status/:id', auth.authenticationRequired, valid
 
         const { status } = request.body
 
-        if(status != 1 && status != 2 && status != 3){
+        if(status != Status.In_Transit && status != Status.Arrived && status != Status.Late){
             return response.status(400).json({ error: 'Väärä tila' })
         } 
         const updatedShipment = await ShipmentService.UpdateShipmentStatus(id, request.user.id, { status })

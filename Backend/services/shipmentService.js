@@ -3,6 +3,7 @@ import Destination from "../models/destination.js"
 import Ship from '../models/ship.js'
 import User_Ship from '../models/user_ship.js'
 import ApiError from '../utils/ApiError.js'
+import { Status } from "../utils/Status.js"
 
 const ShipmentService = {
     async AddShipment({shipment_name, eta, destination_id, ship_id}, user_id){
@@ -19,7 +20,7 @@ const ShipmentService = {
         const newShipment = await Shipment.add({
             shipment_name: shipment_name,
             eta: eta,
-            status: 1,
+            status: Status.In_Transit,
             user_id: user_id,
             destination_id,
             ship_id

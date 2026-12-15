@@ -1,5 +1,5 @@
-import e from 'express'
 import { vi, test, expect, describe, beforeEach } from 'vitest'
+import { Status } from '../../../utils/Status.js'
 
 vi.doMock('../../../models/shipment.js', async (importOriginal) => {
     const actual = await importOriginal()
@@ -99,7 +99,7 @@ describe('Shipment service unit tests', () => {
             id: 1,
             shipment_name: 'UnitTestShipment',
             eta: input.eta,
-            status: 1,
+            status: Status.In_Transit,
             user_id: 8,
             created_at: Date.now(),
             updated_at: null,
@@ -129,7 +129,7 @@ describe('Shipment service unit tests', () => {
         expect(Shipment.add).toHaveBeenCalledWith({
             shipment_name: input.shipment_name,
             eta: input.eta,
-            status: 1,
+            status: Status.In_Transit,
             user_id: 8,
             destination_id: input.destination_id,
             ship_id: input.ship_id
@@ -144,7 +144,7 @@ describe('Shipment service unit tests', () => {
                 id: 1,
                 shipment_name: 'UnitTestShipment1',
                 eta: eta,
-                status: 1,
+                status: Status.In_Transit,
                 user_id: 8,
                 created_at: Date.now(),
                 updated_at: null,
@@ -163,7 +163,7 @@ describe('Shipment service unit tests', () => {
                 id: 3,
                 shipment_name: 'UnitTestShipment3',
                 eta: eta,
-                status: 1,
+                status: Status.In_Transit,
                 user_id: 8,
                 created_at: Date.now(),
                 updated_at: null,
@@ -197,7 +197,7 @@ describe('Shipment service unit tests', () => {
             id: 2,
             shipment_name: 'UnitTestShipment2',
             eta: eta,
-            status: 2,
+            status: Status.Arrived,
             user_id: 8,
             created_at: Date.now(),
             updated_at: null,
@@ -215,12 +215,12 @@ describe('Shipment service unit tests', () => {
 
         Shipment.getAllForUserByStatus.mockResolvedValue(output)
 
-        const result = await ShipmentService.GetAllShipmentsForUserByStatus(8, 2)
+        const result = await ShipmentService.GetAllShipmentsForUserByStatus(8, Status.Arrived)
 
         expect(result).toEqual(output)
 
         expect(Shipment.getAllForUserByStatus).toHaveBeenCalledOnce()
-        expect(Shipment.getAllForUserByStatus).toHaveBeenCalledWith(8, 2)
+        expect(Shipment.getAllForUserByStatus).toHaveBeenCalledWith(8, Status.Arrived)
     }),
 
     test('Get a shipment based on id', async () => {
@@ -269,7 +269,7 @@ describe('Shipment service unit tests', () => {
             id: 1,
             shipment_name: 'UnitTestShipment1',
             eta: eta,
-            status: 1,
+            status: Status.In_Transit,
             user_id: 8,
             created_at: Date.now(),
             updated_at: null,
@@ -289,7 +289,7 @@ describe('Shipment service unit tests', () => {
             id: 1,
             shipment_name: 'UnitTestShipment1Edited',
             eta: eta,
-            status: 1,
+            status: Status.In_Transit,
             user_id: 8,
             created_at: Date.now(),
             updated_at: null,
@@ -309,7 +309,7 @@ describe('Shipment service unit tests', () => {
             id: 1,
             shipment_name: 'UnitTestShipment1Edited',
             eta: eta,
-            status: 1,
+            status: Status.In_Transit,
             user_id: 8,
             created_at: Date.now(),
             updated_at: null,
@@ -357,7 +357,7 @@ describe('Shipment service unit tests', () => {
             id: 1,
             shipment_name: 'UnitTestShipment1',
             eta: eta,
-            status: 1,
+            status: Status.In_Transit,
             user_id: 8,
             created_at: Date.now(),
             updated_at: null,
@@ -377,7 +377,7 @@ describe('Shipment service unit tests', () => {
             id: 1,
             shipment_name: 'UnitTestShipment1Edited',
             eta: eta,
-            status: 1,
+            status: Status.In_Transit,
             user_id: 8,
             created_at: Date.now(),
             updated_at: null,
@@ -397,7 +397,7 @@ describe('Shipment service unit tests', () => {
             id: 1,
             shipment_name: 'UnitTestShipment1Edited',
             eta: eta,
-            status: 1,
+            status: Status.In_Transit,
             user_id: 8,
             created_at: Date.now(),
             updated_at: null,
@@ -431,7 +431,7 @@ describe('Shipment service unit tests', () => {
             id: 1,
             shipment_name: 'UnitTestShipment1',
             eta: eta,
-            status: 1,
+            status: Status.In_Transit,
             user_id: 8,
             created_at: Date.now(),
             updated_at: null,
@@ -451,7 +451,7 @@ describe('Shipment service unit tests', () => {
             id: 1,
             shipment_name: 'UnitTestShipment1',
             eta: eta,
-            status: 3,
+            status: Status.Late,
             user_id: 8,
             created_at: Date.now(),
             updated_at: null,
@@ -462,7 +462,7 @@ describe('Shipment service unit tests', () => {
         Shipment.getById.mockResolvedValue(existingShipment)
         Shipment.updateShipmentStatus.mockResolvedValue(updatedShipmentWithLateStatus)
 
-        const result = await ShipmentService.UpdateShipmentStatus('1', 8, { status: 3 })
+        const result = await ShipmentService.UpdateShipmentStatus('1', 8, { status: Status.Late })
 
         expect(result).toEqual(updatedShipmentWithLateStatus)
 
@@ -470,7 +470,7 @@ describe('Shipment service unit tests', () => {
         expect(Shipment.getById).toHaveBeenCalledWith('1', 8)
 
         expect(Shipment.updateShipmentStatus).toHaveBeenCalledOnce()
-        expect(Shipment.updateShipmentStatus).toHaveBeenCalledWith('1', 8, { status: 3 })
+        expect(Shipment.updateShipmentStatus).toHaveBeenCalledWith('1', 8, { status: Status.Late })
     }),
 
     test('Remove shipment', async () => {
@@ -480,7 +480,7 @@ describe('Shipment service unit tests', () => {
             id: 1,
             shipment_name: 'UnitTestShipment1',
             eta: eta,
-            status: 1,
+            status: Status.In_Transit,
             user_id: 8,
             created_at: Date.now(),
             updated_at: null,
