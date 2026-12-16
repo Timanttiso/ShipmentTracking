@@ -99,6 +99,18 @@ export default function Dashboard() {
 		void Promise.resolve().then(populateShipmentList);
 	}, [populateShipmentList]);
 
+	useEffect(() => {
+		if(activeMap || isShipmentManagerPopupOpen) return;
+
+		const id = setInterval(() => {
+			if(document.visibilityState === 'visible'){
+				void populateShipmentList();
+			}
+		}, 10000);
+
+		return () => clearInterval(id);
+	}, [populateShipmentList, activeMap, isShipmentManagerPopupOpen]);
+
 	return (
 		<main className='dashboard-page'>
 			<div className='dashboard-main'>
