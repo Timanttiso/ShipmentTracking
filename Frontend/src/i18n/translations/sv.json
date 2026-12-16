@@ -1,0 +1,32 @@
+{
+    "Dashboard": {
+        "ShipmentTitle": "Leveranser",
+        "AddShipment": "Lägg till försändelse",
+        "Filters": {
+            "Kaikki": "Alla",
+            "Matkalla": "Under transport",
+            "Saapunut": "Anlände",
+            "Viivästynyt": "Sent"
+        },
+        "Status": {
+            "Matkalla": "Under transport",
+            "Saapunut": "Anlände",
+            "Viivästynyt": "Sent"
+        }
+    },
+    "AppHeader": {
+        "HeaderTitle": "Spårning av försändelser"
+    },
+    "ProfileButton": {
+        "Settings": "Inställningar",
+        "LogOut": "Logga ut"
+    },
+    "PageTabs": {
+        "Shipments": "Leveranser",
+        "Ships": "Fartyg",
+        "Destinations": "Destinationer"
+    },
+    "SortDropdown": {
+        "Sort": "Sortera"
+    }
+}

@@ -1,0 +1,32 @@
+{
+    "Dashboard": {
+        "ShipmentTitle": "Lähetykset",
+        "AddShipment": "Lisää Lähetys",
+        "Filters": {
+            "Kaikki": "Kaikki",
+            "Matkalla": "Matkalla",
+            "Saapunut": "Saapunut",
+            "Viivästynyt": "Viivästynyt"
+        },
+        "Status": {
+            "Matkalla": "Matkalla",
+            "Saapunut": "Saapunut",
+            "Viivästynyt": "Viivästynyt"
+        }
+    },
+    "AppHeader": {
+        "HeaderTitle": "Lähetysten seuranta"
+    },
+    "ProfileButton": {
+        "Settings": "Asetukset",
+        "LogOut": "Kirjaudu ulos"
+    },
+    "PageTabs": {
+        "Shipments": "Lähetykset",
+        "Ships": "Laivat",
+        "Destinations": "Määränpäät"
+    },
+    "SortDropdown": {
+        "Sort": "Järjestä"
+    }
+}

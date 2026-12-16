@@ -1,13 +1,16 @@
 import { NavLink } from 'react-router-dom';
 import './styles/PageTabs.css';
+import { useTranslation } from 'react-i18next';
 
 const tabs = [
-	{ label: 'Lähetykset', to: '/dashboard' },
-	{ label: 'Laivat', to: '/ships' },
-	{ label: 'Määränpäät', to: '/destinations' },
+	{ label: 'PageTabs.Shipments', to: '/dashboard' },
+	{ label: 'PageTabs.Ships', to: '/ships' },
+	{ label: 'PageTabs.Destinations', to: '/destinations' },
 ] as const;
 
 export default function PageTabs() {
+	const { t } = useTranslation();
+
 	return (
 		<nav className='page-tabs' aria-label='Seurannan sivut'>
 			{tabs.map((tab) => (
@@ -17,7 +20,7 @@ export default function PageTabs() {
 					key={tab.to}
 					to={tab.to}
 				>
-					{tab.label}
+					{t(tab.label)}
 				</NavLink>
 			))}
 		</nav>

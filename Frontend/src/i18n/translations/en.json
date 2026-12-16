@@ -1,0 +1,32 @@
+{
+    "Dashboard": {
+        "ShipmentTitle": "Shipments",
+        "AddShipment": "Add Shipment",
+        "Filters": {
+            "Kaikki": "All",
+            "Matkalla": "In transit",
+            "Saapunut": "Arrived",
+            "Viivästynyt": "Late"
+        },
+        "Status": {
+            "Matkalla": "In transit",
+            "Saapunut": "Arrived",
+            "Viivästynyt": "Late"
+        }
+    },
+    "AppHeader": {
+        "HeaderTitle": "Shipment tracking"
+    },
+    "ProfileButton": {
+        "Settings": "Settings",
+        "LogOut": "Log out"
+    },
+    "PageTabs": {
+        "Shipments": "Shipments",
+        "Ships": "Ships",
+        "Destinations": "Destinations"
+    },
+    "SortDropdown": {
+        "Sort": "Sort"
+    }
+}

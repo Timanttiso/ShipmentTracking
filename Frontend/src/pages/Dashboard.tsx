@@ -9,6 +9,7 @@ import PageTabs from '../components/PageTabs';
 import { fetchShipments } from '../services/api';
 import '../components/styles/Popup.css';
 import './styles/Dashboard.css';
+import { useTranslation } from 'react-i18next';
 
 const ShipmentManagerPopup = lazy(() => import('../components/ShipmentManagerPopup'));
 
@@ -33,6 +34,7 @@ const formatDateTime = (value: string | null, fallback: string) => {
 };
 
 export default function Dashboard() {
+	const { t } = useTranslation();
 	const [shipments, setShipments] = useState<Shipment[]>([]);
 	const [search, setSearch] = useState('');
 	const [activeFilter, setActiveFilter] = useState<(typeof filters)[number]>('Kaikki');
@@ -117,9 +119,9 @@ export default function Dashboard() {
 				<ToastMessage message={successMessage} onAfterToast={() => setSuccessMessage('')} />
 				<PageTabs />
 				<header className='dashboard-heading' aria-labelledby='page-title'>
-					<h1>Lähetykset</h1>
+					<h1>{t('Dashboard.ShipmentTitle')}</h1>
 					<button className='add-shipment-button' onClick={() => setIsShipmentManagerPopupOpen(true)}>
-						Lisää Lähetys
+						{t('Dashboard.AddShipment')}
 					</button>
 				</header>
 
@@ -140,7 +142,10 @@ export default function Dashboard() {
 										type='button'
 										aria-pressed={activeFilter === filter}
 									>
-										<span>{filter}</span>
+										<span>
+											{/*In Json these filter translation field names are in Finnish because swapping them to English needs a refactor to this area to match them and I can't be bothered :D*/
+											t(`Dashboard.Filters.${filter}`)}
+										</span>
 										<span className='filter-count'>{count}</span>
 									</button>
 								);
@@ -222,7 +227,7 @@ export default function Dashboard() {
 											className={`status-badge status-badge--${shipmentStatusLabels[shipment.status] === 'Matkalla' ? 'in-transit' : shipmentStatusLabels[shipment.status] === 'Saapunut' ? 'arrived' : 'delayed'}`}
 										>
 											<span className='status-badge__dot' aria-hidden='true'></span>
-											{shipmentStatusLabels[shipment.status]}
+											{t(`Dashboard.Status.${shipmentStatusLabels[shipment.status]}`)}
 										</span>
 									</div>
 									<span className='shipment-row__open' aria-hidden='true'>

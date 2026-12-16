@@ -1,5 +1,6 @@
 export const authExpiredEvent = 'shipmentTracking:auth-expired';
 export const tokenKey = 'shipmentTrackingAuthToken';
+import i18n from "../i18n";
 
 export class ApiError extends Error {
 	status: number;
@@ -32,6 +33,7 @@ const requestHelper = async <TResponse = unknown>(
 
 	const headers = new Headers(options.headers);
 	headers.set('Content-Type', 'application/json');
+	headers.set('Accept-Language', i18n.resolvedLanguage ?? 'fi');
 
 	if (token) {
 		headers.set('Authorization', `Bearer ${token}`);

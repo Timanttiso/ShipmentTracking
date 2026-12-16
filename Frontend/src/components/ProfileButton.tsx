@@ -3,8 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import useAuth from '../contexts/useAuth';
 import Icon from '../constants/Icons';
 import './styles/ProfileButton.css';
+import { useTranslation } from 'react-i18next';
 
 export default function ProfileButton() {
+	const { t } = useTranslation();
 	const [isOpen, setIsOpen] = useState(false);
 
 	const dropdownRef = useRef<HTMLDivElement>(null);
@@ -77,7 +79,7 @@ export default function ProfileButton() {
 
 					<button className='profile-menu__item' onClick={handleSettings} role='menuitem' type='button'>
 						<Icon icon='settings' size={20} color='#6b7782' viewbox='0 -960 760 960' />
-						<span>Asetukset</span>
+						<span>{t('ProfileButton.Settings')}</span>
 					</button>
 
 					<button
@@ -87,7 +89,7 @@ export default function ProfileButton() {
 						type='button'
 					>
 						<Icon icon='exit' size={20} color='none' viewbox='0 0 24 24' className='logout-button-icon' />
-						<span>Kirjaudu ulos</span>
+						<span>{t('ProfileButton.LogOut')}</span>
 					</button>
 				</div>
 			)}

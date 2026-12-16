@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactElement } from 'react';
 import Icon from '../constants/Icons';
 import './styles/Dropdown.css';
 import './styles/SortDropdown.css';
+import { useTranslation } from 'react-i18next';
 
 interface SortDropdownOption<Value extends string> {
 	value: Value;
@@ -23,6 +24,7 @@ export default function SortDropdown<Value extends string>({
 	isDirectionAscending,
 	onDirectionChange,
 }: SortDropdownProps<Value>): ReactElement {
+	const { t } = useTranslation();
 	const [isOpen, setIsOpen] = useState(false);
 	const dropdownRef = useRef<HTMLDivElement>(null);
 	const triggerRef = useRef<HTMLButtonElement>(null);
@@ -57,12 +59,12 @@ export default function SortDropdown<Value extends string>({
 
 	return (
 		<div className='shipment-sort'>
-			<span className='shipment-sort__label'>Järjestä</span>
+			<span className='shipment-sort__label'>{t('SortDropdown.Sort')}</span>
 			<div className='shipment-sort__dropdown' ref={dropdownRef}>
 				<button
 					aria-expanded={isOpen}
 					aria-haspopup='menu'
-					aria-label={`Järjestä: ${selectedOption?.label ?? value}`}
+					aria-label={`${t('SortDropdown.Sort')}: ${selectedOption?.label ?? value}`}
 					className='dropdown__trigger shipment-sort__trigger'
 					onClick={() => setIsOpen((open) => !open)}
 					ref={triggerRef}
