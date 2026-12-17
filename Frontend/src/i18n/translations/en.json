@@ -12,7 +12,22 @@
             "Matkalla": "In transit",
             "Saapunut": "Arrived",
             "Viivästynyt": "Late"
-        }
+        },
+        "SearchForShipments": "Search for shipments",
+        "Shipment": "SHIPMENT",
+        "UpdatedAt": "Last updated",
+        "Destination": "Destination",
+        "Eta": "ESTIMATED TIME OF ARRIVAL",
+        "State": "STATUS",
+        "NoShipments": "No shipments found. Try a different search or filter.",
+        "NoUpdateInformation": "No update information",
+        "NoDestinationName": "Not defined",
+        "NoEta": "No estimated arrival time"
+    },
+    "ShipsPage":{
+        "OwnShips": "Own ships",
+        "AddShip": "Add ship",
+        "NoShips": "You haven't added any ships yet. Add your first ship to get started."
     },
     "AppHeader": {
         "HeaderTitle": "Shipment tracking"
@@ -27,6 +42,13 @@
         "Destinations": "Destinations"
     },
     "SortDropdown": {
-        "Sort": "Sort"
+        "Sort": "Sort",
+        "SortOptions":{
+            "name": "Name",
+            "eta": "Estimated time of arrival",
+            "ship_updated_at": "Updated at"
+        },
+        "AscendingOrder": "Ascending order",
+        "DescendingOrder": "Descending order"
     }
 }

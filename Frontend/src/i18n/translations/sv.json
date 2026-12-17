@@ -12,7 +12,22 @@
             "Matkalla": "Under transport",
             "Saapunut": "Anlände",
             "Viivästynyt": "Sent"
-        }
+        },
+        "SearchForShipments": "Sök efter försändelser",
+        "Shipment": "TRANSPORT",
+        "UpdatedAt": "Senast uppdaterad",
+        "Destination": "Destination",
+        "Eta": "BERÄKNAD ANKOMSTTID",
+        "State": "STATUS",
+        "NoShipments": "Inga försändelser hittades. Prova en annan sökning eller ett annat filter.",
+        "NoUpdateInformation": "Ingen uppdateringsinformation",
+        "NoDestinationName": "Ej definierad",
+        "NoEta": "Ingen beräknad ankomsttid"
+    },
+    "ShipsPage":{
+        "OwnShips": "Egna fartyg",
+        "AddShip": "Lägg till ett fartyg",
+        "NoShips": "Du har inte lagt till några fartyg än. Lägg till ditt första fartyg för att komma igång."
     },
     "AppHeader": {
         "HeaderTitle": "Spårning av försändelser"
@@ -27,6 +42,13 @@
         "Destinations": "Destinationer"
     },
     "SortDropdown": {
-        "Sort": "Sortera"
+        "Sort": "Sortera",
+        "SortOptions":{
+            "name": "Namn",
+            "eta": "Beräknad ankomsttid",
+            "ship_updated_at": "Uppdaterad den"
+        },
+        "AscendingOrder": "Stigande ordning",
+        "DescendingOrder": "Fallande ordning"
     }
 }

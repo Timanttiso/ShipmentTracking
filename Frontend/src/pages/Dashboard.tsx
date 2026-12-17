@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 const ShipmentManagerPopup = lazy(() => import('../components/ShipmentManagerPopup'));
 
 const filters = ['Kaikki', 'Matkalla', 'Saapunut', 'Viivästynyt'] as const;
+/*
 const sortOptions = [
 	{ value: 'name', label: 'Nimi' },
 	{ value: 'eta', label: 'Saapumisaika' },
@@ -21,7 +22,7 @@ const sortOptions = [
 ] as const;
 
 type SortOption = (typeof sortOptions)[number]['value'];
-
+*/
 const formatDateTime = (value: string | null, fallback: string) => {
 	if (!value) return fallback;
 
@@ -35,6 +36,15 @@ const formatDateTime = (value: string | null, fallback: string) => {
 
 export default function Dashboard() {
 	const { t } = useTranslation();
+
+	const sortOptions = [
+		{ value: 'name', label: t('SortDropdown.SortOptions.name') },
+		{ value: 'eta', label: t('SortDropdown.SortOptions.eta') },
+		{ value: 'ship_updated_at', label: t('SortDropdown.SortOptions.ship_updated_at') },
+	] as const;
+
+	type SortOption = (typeof sortOptions)[number]['value'];
+
 	const [shipments, setShipments] = useState<Shipment[]>([]);
 	const [search, setSearch] = useState('');
 	const [activeFilter, setActiveFilter] = useState<(typeof filters)[number]>('Kaikki');
@@ -44,7 +54,7 @@ export default function Dashboard() {
 	const [isSortDirectionAsc, setIsSortDirectionAsc] = useState(false);
 	const [error, setError] = useState('');
 	const [successMessage, setSuccessMessage] = useState('');
-
+	
 	const visibleShipments = shipments
 		.filter((shipment) => {
 			const matchesSearch = `${shipment.shipment_name} ${shipment.mmsi}`
@@ -163,7 +173,7 @@ export default function Dashboard() {
 								<input
 									name='search'
 									type='search'
-									placeholder='Hae lähetyksiä'
+									placeholder={t('Dashboard.SearchForShipments')}
 									value={search}
 									onChange={(e) => setSearch(e.target.value)}
 								/>
@@ -177,12 +187,12 @@ export default function Dashboard() {
 					<div className='shipment-list'>
 						<div className='shipment-list__header' aria-hidden='true'>
 							<span className='shipment-list__header-name'>
-								<span>LÄHETYS</span>
-								<span>Viimeksi päivitetty</span>
+								<span>{t('Dashboard.Shipment')}</span>
+								<span>{t('Dashboard.UpdatedAt')}</span>
 							</span>
-							<span>Määränpää</span>
-							<span>ARVIOITU SAAPUMISAIKA</span>
-							<span>TILANNE</span>
+							<span>{t('Dashboard.Destination')}</span>
+							<span>{t('Dashboard.Eta')}</span>
+							<span>{t('Dashboard.State')}</span>
 						</div>
 
 						{error && <p className='error-message'>{error}</p>}
@@ -204,25 +214,25 @@ export default function Dashboard() {
 									aria-label={`Avaa lähetyksen ${shipment.shipment_name} tiedot.`}
 								>
 									<div className='shipment-name'>
-										<span className='mobile-field-label'>LÄHETYS</span>
+										<span className='mobile-field-label'>{t('Dashboard.Shipment')}</span>
 										<h2>{shipment.shipment_name}</h2>
 										<div className='shipment-updated-group'>
-											<span className='mobile-field-label'>Viimeksi päivitetty</span>
+											<span className='mobile-field-label'>{t('Dashboard.UpdatedAt')}</span>
 											<span className='shipment-updated'>
-												{formatDateTime(shipment.ship_updated_at, 'Ei päivitystietoa')}
+												{formatDateTime(shipment.ship_updated_at, t('Dashboard.NoUpdateInformation'))}
 											</span>
 										</div>
 									</div>
 									<div className='shipment-destination'>
-										<span className='mobile-field-label'>Määränpää</span>
-										<strong>{shipment.destination_name ?? 'Ei määritetty'}</strong>
+										<span className='mobile-field-label'>{t('Dashboard.Destination')}</span>
+										<strong>{shipment.destination_name ?? t('Dashboard.NoDestinationName')}</strong>
 									</div>
 									<div className='shipment-eta'>
-										<span className='mobile-field-label'>ARVIOITU SAAPUMISAIKA</span>
-										<strong>{formatDateTime(shipment.eta, 'Ei arvioitua saapumisaikaa')}</strong>
+										<span className='mobile-field-label'>{t('Dashboard.Eta')}</span>
+										<strong>{formatDateTime(shipment.eta, t('Dashboard.NoEta'))}</strong>
 									</div>
 									<div className='shipment-status'>
-										<span className='mobile-field-label'>TILANNE</span>
+										<span className='mobile-field-label'>{t('Dashboard.State')}</span>
 										<span
 											className={`status-badge status-badge--${shipmentStatusLabels[shipment.status] === 'Matkalla' ? 'in-transit' : shipmentStatusLabels[shipment.status] === 'Saapunut' ? 'arrived' : 'delayed'}`}
 										>
@@ -237,7 +247,7 @@ export default function Dashboard() {
 							);
 						})}
 						{visibleShipments.length === 0 && (
-							<p className='empty-state'>Lähetyksiä ei löytynyt. Kokeile toista hakua tai suodatinta.</p>
+							<p className='empty-state'>{t('Dashboard.NoShipments')}</p>
 						)}
 					</div>
 				</section>

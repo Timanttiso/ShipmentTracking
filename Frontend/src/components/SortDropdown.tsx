@@ -94,7 +94,7 @@ export default function SortDropdown<Value extends string>({
 				aria-label={`Järjestys: ${isDirectionAscending ? 'nouseva' : 'laskeva'}. Vaihda ${isDirectionAscending ? 'laskevaan' : 'nousevaan'} järjestykseen`}
 				className='shipment-sort-direction'
 				onClick={() => onDirectionChange(isDirectionAscending)}
-				title={isDirectionAscending ? 'Nouseva järjestys' : 'Laskeva järjestys'}
+				title={isDirectionAscending ?  t('SortDropdown.AscendingOrder') : t('SortDropdown.DescendingOrder')}
 				type='button'
 			>
 				<span aria-hidden='true'>{isDirectionAscending ? '↑' : '↓'}</span>

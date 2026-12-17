@@ -4,11 +4,13 @@ import useShips from '../contexts/useShips';
 import type Ship from '../models/ship';
 import ShipManagerPopup from '../components/ShipManagerPopup';
 import './styles/ManagerPage.css';
+import { useTranslation } from 'react-i18next';
 
 export default function ShipsPage() {
 	const { ships, shipFetchError } = useShips();
 	const [isManagerOpen, setIsManagerOpen] = useState(false);
 	const [shipToEdit, setShipToEdit] = useState<Ship | null>(null);
+	const { t } = useTranslation();
 
 	const openAddForm = () => {
 		setShipToEdit(null);
@@ -30,9 +32,9 @@ export default function ShipsPage() {
 			<div className='dashboard-main'>
 				<PageTabs />
 				<header className='dashboard-heading'>
-					<h1>Omat laivat</h1>
+					<h1>{t('ShipsPage.OwnShips')}</h1>
 					<button className='add-shipment-button' onClick={openAddForm} type='button'>
-						Lisää laiva
+						{t('ShipsPage.AddShip')}
 					</button>
 				</header>
 
@@ -63,7 +65,7 @@ export default function ShipsPage() {
 
 					{!shipFetchError && ships.length === 0 && (
 						<p className='manager-list__empty'>
-							Et ole vielä lisännyt laivoja. Lisää ensimmäinen laiva aloittaaksesi.
+							{t('ShipsPage.NoShips')}
 						</p>
 					)}
 				</section>

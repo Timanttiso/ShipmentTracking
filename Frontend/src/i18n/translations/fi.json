@@ -12,7 +12,22 @@
             "Matkalla": "Matkalla",
             "Saapunut": "Saapunut",
             "Viivästynyt": "Viivästynyt"
-        }
+        },
+        "SearchForShipments": "Hae lähetyksiä",
+        "Shipment": "LÄHETYS",
+        "UpdatedAt": "Viimeksi päivitetty",
+        "Destination": "Määränpää",
+        "Eta": "ARVIOITU SAAPUMISAIKA",
+        "State": "TILANNE",
+        "NoShipments": "Lähetyksiä ei löytynyt. Kokeile toista hakua tai suodatinta.",
+        "NoUpdateInformation": "Ei päivitystietoa",
+        "NoDestinationName": "Ei määritetty",
+        "NoEta": "Ei arvioitua saapumisaikaa"
+    },
+    "ShipsPage":{
+        "OwnShips": "Omat laivat",
+        "AddShip": "Lisää laiva",
+        "NoShips": "Et ole vielä lisännyt laivoja. Lisää ensimmäinen laiva aloittaaksesi."
     },
     "AppHeader": {
         "HeaderTitle": "Lähetysten seuranta"
@@ -27,6 +42,13 @@
         "Destinations": "Määränpäät"
     },
     "SortDropdown": {
-        "Sort": "Järjestä"
+        "Sort": "Järjestä",
+        "SortOptions":{
+            "name": "Nimi",
+            "eta": "Saapumisaika",
+            "ship_updated_at": "Päivitetty"
+        },
+        "AscendingOrder": "Nouseva järjestys",
+        "DescendingOrder": "Laskeva järjestys"
     }
 }
