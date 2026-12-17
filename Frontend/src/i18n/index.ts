@@ -22,5 +22,5 @@ void i18n
 i18n.on('languageChanged', (lng) => {
     document.documentElement.lang = lng;
 });
-console.log('stored:', localStorage.getItem('i18nextLng'), 'detected:', i18n.language, 'resolved:', i18n.resolvedLanguage);
+
 export default i18n;

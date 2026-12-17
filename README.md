@@ -67,6 +67,99 @@ The terminal will display where the frontend started running and you can open th
 * Leaflet — library for building maps (picking destination location)
 * TypeScript
 
+### Frontend project structure
+
+```
+Frontend/
+├── eslint.config.js                                            # A configuration file for a linter
+├── index.html
+├── package.json                                                # A json file containing all project dependencies
+├── tsconfig.app.json                                           # TypeScript app configuration file
+├── tsconfig.json                                               # TypeScript configuration file
+├── tsconfig.node.json                                          # TypeScript node configuration file
+├── vite.config.ts                                              # Vite configuration file
+├── public/
+│   └── tabIconPackage.svg                                      # Image icon 
+└── src/                                                        # Source folder with most main content
+    ├── assets/                                                 # Asset folder with images used in the app
+    │   ├── anchor.svg
+    │   └── package.svg
+    ├── components/                                             # Reusable UI elements used mostly in pages
+    │   ├── styles/                                             # Style css files for components
+    │   │   ├── AppHeader.css
+    │   │   ├── DestinationManagerPopup.css
+    │   │   ├── Dropdown.css
+    │   │   ├── LocationMap.css
+    │   │   ├── ManagerPopup.css
+    │   │   ├── PageTabs.css
+    │   │   ├── Popup.css
+    │   │   ├── ProfileButton.css
+    │   │   ├── ShipmentInfoPopup.css
+    │   │   ├── ShipsManagerPopup.css
+    │   │   ├── SortDropdown.css
+    │   │   └── ToastMessage.css
+    │   ├── AddShipmentPopup.tsx
+    │   ├── AppHeader.tsx
+    │   ├── DestinationManagerPopup.tsx
+    │   ├── Dropdown.tsx
+    │   ├── LanguageSelector.tsx
+    │   ├── LocationDisplay.tsx
+    │   ├── LocationPicker.tsx
+    │   ├── PageTabs.tsx
+    │   ├── ProfileButton.tsx
+    │   ├── ShipManagerPopup.tsx
+    │   ├── ShipmentInfoPopup.tsx
+    │   ├── ShipmentManagerPopup.tsx
+    │   ├── SortDropdown.tsx
+    │   └── ToastMessage.tsx
+    ├── constants/                                            # Shared constant values
+    │   └── Icons.tsx
+    ├── contexts/                                             # React context providers
+    │   ├── AuthContext.tsx
+    │   ├── DestinationContext.tsx
+    │   ├── ShipContext.tsx
+    │   ├── useAuth.ts
+    │   ├── useDestinations.ts
+    │   └── useShips.ts
+    ├── i18n/                                                # Contains translation related files.
+    │   ├── translations/                                    # Contains translation JSON files
+    │   │   ├── en.json                                      # English localization
+    │   │   ├── fi.json                                      # Finnish localization
+    │   │   └── sv.json                                      # Swedish localization
+    │   └── index.ts                                         # Sets up i18next framework
+    ├── models/                                              # TypeScript types of data from API responses
+    │   ├── destination.ts
+    │   ├── ship.ts
+    │   ├── shipment.ts
+    │   └── user.ts
+    ├── pages/                                              # Main UI component pages
+    │   ├── styles                                          # CSS styles for the pages
+    │   │   ├── Dashboard.css
+    │   │   ├── LoginPage.css
+    │   │   ├── ManagerPage.css
+    │   │   └── ProfilePage.css
+    │   ├── Dashboard.tsx
+    │   ├── DestinationsPage.tsx
+    │   ├── LoginPage.tsx
+    │   ├── ProgilePage.tsx
+    │   ├── RegisterPage.tsx
+    │   └── ShipsPage.tsx
+    ├── services                                           # Backend API communication related files and methods
+    │   ├── api.ts                                         # Contains methods for interacting with API endpoints
+    │   ├── auth.ts                                        # Contains methods for authentication with the API
+    │   └── serviceHelper.ts                               # Contains helpers for other services
+    ├── App.cs                                             # Global CSS style file
+    ├── App.tsx                                            # Root component
+    └── main.tsx                                           # Frontend entry point
+
+```
+
+### Frontend localization
+
+The frontend offers three language options for the user to choose from. These are Finnish, English and Swedish. At the moment of writing the localization is not fully complete and the only fully localized language is Finnish. Finnish is also the fallback language. 
+
+The localization follows i18n style localization. The localized text is stored in json files and is loaded from those when needed. This makes it easy to add other localization languages, you just need to add a json file with the language prefix and add it to the supported languages list.
+
 ## Backend
 
 ### Tech Stack
@@ -149,7 +242,7 @@ The terminal will display where the frontend started running and you can open th
 ### Backend project structure
 The backend API project follows a Controller-Service-Model pattern. Below you can see the whole project structure for the backend side of the application.
 ```
-backend/
+Backend/
 ├── app.js                                          # Backend main entry point
 ├── index.js                                        # Boots up the server and loads app.js
 ├── knexfile.js                                     # Contains configurations for knex
