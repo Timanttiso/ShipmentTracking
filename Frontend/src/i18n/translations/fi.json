@@ -50,5 +50,21 @@
         },
         "AscendingOrder": "Nouseva järjestys",
         "DescendingOrder": "Laskeva järjestys"
+    },
+    "LoginPage": {
+        "Welcome": "Tervetuloa",
+        "Login": "Kirjaudu sisään",
+        "Username": "Käyttäjänimi",
+        "Password": "Salasana",
+        "NoAccount": "Eikö sinulla ole tiliä?",
+        "Register": "Rekisteröidy",
+        "LoggingIn": "Kirjaudutaan...",
+        "YourUsername": "Käyttäjänimesi",
+        "YourPassword": "Salasanasi"
+    },
+    "RegisterPage":{
+        "CreateNewUser": "Luo uusi käyttäjätili",
+        "Email": "Sähköposti",
+        "YourEmail": "Sähköpostisi"
     }
 }

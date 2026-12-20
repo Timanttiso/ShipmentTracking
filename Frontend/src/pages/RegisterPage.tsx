@@ -4,8 +4,11 @@ import { fetchRegister } from '../services/auth';
 import useAuth from '../contexts/useAuth';
 import Icon from '../constants/Icons';
 import './styles/LoginPage.css';
+import LanguageSelector from '../components/LanguageSelector';
+import { useTranslation } from 'react-i18next';
 
 export default function RegisterPage() {
+	const { t } = useTranslation();
 	const [username, setUsername] = useState('');
 	const [email, setEmail] = useState('');
 	const [password, setPassword] = useState('');
@@ -45,20 +48,23 @@ export default function RegisterPage() {
 
 	return (
 		<main className='login-page'>
+			<div className='login-page-language'>
+				<LanguageSelector/>
+			</div>
 			<div className='login-form-wrap'>
 				<div className='login-form-heading'>
-					<p className='welcome-text welcome-text--dark'>Tervetuloa</p>
-					<h2>Luo uusi käyttäjätili</h2>
+					<p className='welcome-text welcome-text--dark'>{t('LoginPage.Welcome')}</p>
+					<h2>{t('RegisterPage.CreateNewUser')}</h2>
 				</div>
 
 				<form className='login-form' onSubmit={handleSubmit}>
-					<label htmlFor='username'>Käyttäjänimi</label>
+					<label htmlFor='username'>{t('LoginPage.Username')}</label>
 					<input
 						id='username'
 						className='login-input'
 						name='username'
 						type='text'
-						placeholder='Käyttäjänimesi'
+						placeholder={t('LoginPage.YourUsername')}
 						autoComplete='username'
 						value={username}
 						required
@@ -66,27 +72,27 @@ export default function RegisterPage() {
 						onChange={(e) => setUsername(e.target.value)}
 					/>
 
-					<label htmlFor='email'>Sähköposti</label>
+					<label htmlFor='email'>{t('RegisterPage.Email')}</label>
 					<input
 						id='email'
 						className='login-input'
 						name='email'
 						type='email'
-						placeholder='Sähköpostisi'
+						placeholder={t('RegisterPage.YourEmail')}
 						autoComplete='email'
 						value={email}
 						required
 						onChange={(e) => setEmail(e.target.value)}
 					/>
 
-					<label htmlFor='password'>Salasana</label>
+					<label htmlFor='password'>{t('LoginPage.Password')}</label>
 					<span className='login-password-input'>
 						<input
 							id='password'
 							className='login-input'
 							name='password'
 							type={visiblePasswordFields.password ? 'text' : 'password'}
-							placeholder='Salasanasi'
+							placeholder={t('LoginPage.YourPassword')}
 							value={password}
 							required
 							minLength={8}

@@ -50,5 +50,21 @@
         },
         "AscendingOrder": "Stigande ordning",
         "DescendingOrder": "Fallande ordning"
+    },
+    "LoginPage": {
+        "Welcome": "Välkomna",
+        "Login": "Logga in",
+        "Username": "Användarnamn",
+        "Password": "Lösenord",
+        "NoAccount": "Har du inget konto?",
+        "Register": "Register",
+        "LoggingIn": "Loggar in...",
+        "YourUsername": "Ditt användarnamn",
+        "YourPassword": "Ditt lösenord"
+    },
+    "RegisterPage":{
+        "CreateNewUser": "Skapa ett nytt användarkonto",
+        "Email": "E-post",
+        "YourEmail": "Din e-post"
     }
 }

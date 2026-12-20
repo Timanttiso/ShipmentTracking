@@ -50,5 +50,21 @@
         },
         "AscendingOrder": "Ascending order",
         "DescendingOrder": "Descending order"
+    },
+    "LoginPage": {
+        "Welcome": "Welcome",
+        "Login": "Log in",
+        "Username": "Username",
+        "Password": "Password",
+        "NoAccount": "Don't you have an account?",
+        "Register": "Register",
+        "LoggingIn": "Logging in...",
+        "YourUsername": "Your username",
+        "YourPassword": "Your password"
+    },
+    "RegisterPage":{
+        "CreateNewUser": "Create a new user account",
+        "Email": "Email",
+        "YourEmail": "Your email"
     }
 }

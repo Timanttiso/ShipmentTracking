@@ -11,6 +11,7 @@
     align-items: center;
     background: #f5f4ef;
     padding: 48px clamp(44px, 8vw, 130px) 32px;
+    position: relative;
 }
 
 .login-form-wrap {
@@ -145,8 +146,19 @@
     text-align: center;
 }
 
+.login-page-language {
+    position: absolute;
+    top: 16px;
+    right: clamp(24px, 4.4vw, 68px); 
+    z-index: 10;
+}
+
 @media (max-width: 480px) {
     .login-page {
         padding-inline: 22px;
+    }
+    .login-page-language {
+        top: 12px;
+        right: 16px;
     }
 }
