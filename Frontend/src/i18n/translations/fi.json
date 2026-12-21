@@ -62,9 +62,26 @@
         "YourUsername": "Käyttäjänimesi",
         "YourPassword": "Salasanasi"
     },
-    "RegisterPage":{
+    "RegisterPage": {
         "CreateNewUser": "Luo uusi käyttäjätili",
         "Email": "Sähköposti",
-        "YourEmail": "Sähköpostisi"
+        "YourEmail": "Sähköpostisi",
+        "PasswordPattern": "Vähintään 8 merkkiä: iso- ja pieni kirjain, numero sekä erikoismerkki.",
+        "ConfirmPassword": "Varmista salasana",
+        "RepeatPassword": "Toista salasanasi",
+        "CreateUserAccount": "Luo käyttäjätili",
+        "CreatingNewUser": "Luodaan käyttäjätiliä...",
+        "AlreadyHaveAnAccount": "Onko sinulla jo tili?",
+        "Login": "Kirjaudu"
+    },
+    "DestinationsPage": {
+        "OwnDestinations": "Omat määränpäät",
+        "AddDestination": "Lisää määränpää",
+        "NoDestinations": "Et ole vielä lisännyt määränpäitä. Lisää ensimmäinen määränpää aloittaaksesi.",
+        "Default": "Oletus"
+    },
+    "ProfilePage": {
+        "Profile": "Profiili",
+        "DefaultDestination": "Oletus määränpää"
     }
 }

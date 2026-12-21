@@ -97,7 +97,7 @@ export default function RegisterPage() {
 							required
 							minLength={8}
 							pattern='(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}'
-							title='Vähintään 8 merkkiä: iso- ja pieni kirjain, numero sekä erikoismerkki.'
+							title={t('RegisterPage.PasswordPattern')}
 							onChange={(e) => setPassword(e.target.value)}
 						/>
 						<button
@@ -116,14 +116,14 @@ export default function RegisterPage() {
 						</button>
 					</span>
 
-					<label htmlFor='confirm-password'>Varmista salasana</label>
+					<label htmlFor='confirm-password'>{t('RegisterPage.ConfirmPassword')}</label>
 					<span className='login-password-input'>
 						<input
 							id='confirm-password'
 							className='login-input'
 							name='confirm-password'
 							type={visiblePasswordFields.confirm ? 'text' : 'password'}
-							placeholder='Toista salasanasi'
+							placeholder={t('RegisterPage.RepeatPassword')}
 							value={confirmPassword}
 							required
 							minLength={5}
@@ -148,14 +148,14 @@ export default function RegisterPage() {
 					{error && <p className='error-message'>{error}</p>}
 
 					<button type='submit' className='login-button' disabled={submitting}>
-						{submitting ? 'Luodaan käyttäjätiliä...' : 'Luo käyttäjätili'}
+						{submitting ? t('RegisterPage.CreatingNewUser') : t('RegisterPage.CreateUserAccount')}
 						<span aria-hidden='true'>-&gt;</span>
 					</button>
 				</form>
 				<p className='login-form-footer'>
-					Onko sinulla jo tili?{' '}
+					{t('RegisterPage.AlreadyHaveAnAccount')}{' '}
 					<button type='button' className='login-text-button' onClick={() => navigate('/')}>
-						Kirjaudu
+						{t('RegisterPage.Login')}
 					</button>
 				</p>
 			</div>

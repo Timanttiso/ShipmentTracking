@@ -65,6 +65,23 @@
     "RegisterPage":{
         "CreateNewUser": "Skapa ett nytt användarkonto",
         "Email": "E-post",
-        "YourEmail": "Din e-post"
+        "YourEmail": "Din e-post",
+        "PasswordPattern": "Minst 8 tecken: en versal, en gemen, en siffra och ett specialtecken.",
+        "ConfirmPassword": "Bekräfta lösenord",
+        "RepeatPassword": "Upprepa ditt lösenord",
+        "CreateUserAccount": "Skapa ett användarkonto",
+        "CreatingNewUser": "Skapar ett användarkonto...",
+        "AlreadyHaveAnAccount": "Har du redan ett konto?",
+        "Login": "Logga in"
+    },
+    "DestinationsPage":{
+        "OwnDestinations": "Mina destinationer",
+        "AddDestination": "Lägg till en destination",
+        "NoDestinations": "Du har inte lagt till några destinationer än. Lägg till din första destination för att komma igång.",
+        "Default": "Antagande"
+    },
+    "ProfilePage": {
+        "Profile": "Profil",
+        "DefaultDestination": "Standarddestination"
     }
 }

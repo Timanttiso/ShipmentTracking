@@ -8,8 +8,10 @@ import Icon from '../constants/Icons';
 import useAuth from '../contexts/useAuth';
 import useDestinations from '../contexts/useDestinations';
 import './styles/ProfilePage.css';
+import { useTranslation } from 'react-i18next';
 
 export default function ProfilePage() {
+	const { t } = useTranslation();
 	const { user, refreshUser, logout } = useAuth();
 	const { destinations, defaultDestination, destinationFetchError } = useDestinations();
 	const navigate = useNavigate();
@@ -133,14 +135,14 @@ export default function ProfilePage() {
 			<ToastMessage message={successMessage} onAfterToast={() => setSuccessMessage('')} />
 			<main className='profile-page'>
 				<header className='profile-page__heading'>
-					<h1>Profiili</h1>
+					<h1>{t('ProfilePage.Profile')}</h1>
 				</header>
 
 				<div className='profile-page__sections'>
 					<section className='profile-card' aria-labelledby='profile-settings-title'>
 						<form className='profile-form profile-settings-form' onSubmit={handleUpdateSettings}>
 							<label className='popup-form__field'>
-								<span>Käyttäjänimi</span>
+								<span>{t('LoginPage.Username')}</span>
 								<input
 									className='popup-form__field'
 									name='username'
@@ -151,7 +153,7 @@ export default function ProfilePage() {
 							</label>
 
 							<label className='popup-form__field'>
-								<span>Sähköposti</span>
+								<span>{t('RegisterPage.Email')}</span>
 								<input
 									className='popup-form__field'
 									name='email'
@@ -162,7 +164,7 @@ export default function ProfilePage() {
 							</label>
 
 							<div className='popup-form__field profile-settings-form__destination'>
-								<span>Oletus määränpää</span>
+								<span>{t('ProfilePage.DefaultDestination')}</span>
 								<Dropdown
 									getOptionLabel={(destination) => destination?.destination_name ?? null}
 									label='Määränpää'

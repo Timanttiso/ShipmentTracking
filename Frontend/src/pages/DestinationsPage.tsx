@@ -4,10 +4,12 @@ import PageTabs from '../components/PageTabs';
 import useDestinations from '../contexts/useDestinations';
 import type Destination from '../models/destination';
 import './styles/ManagerPage.css';
+import { useTranslation } from 'react-i18next';
 
 const defaultCoordinates = { lat: 63.859577, lng: 23.03756 };
 
 export default function DestinationsPage() {
+	const { t } = useTranslation();
 	const { destinations, defaultDestination, destinationFetchError } = useDestinations();
 	const [isManagerOpen, setIsManagerOpen] = useState(false);
 	const [destinationToEdit, setDestinationToEdit] = useState<Destination | null>(null);
@@ -32,9 +34,9 @@ export default function DestinationsPage() {
 			<div className='dashboard-main'>
 				<PageTabs />
 				<header className='dashboard-heading'>
-					<h1>Omat määränpäät</h1>
+					<h1>{t('DestinationsPage.OwnDestinations')}</h1>
 					<button className='add-shipment-button' onClick={openAddForm} type='button'>
-						Lisää määränpää
+						{t('DestinationsPage.AddDestination')}
 					</button>
 				</header>
 
@@ -57,7 +59,7 @@ export default function DestinationsPage() {
 								<h2>{destination.destination_name}</h2>
 							</div>
 							{defaultDestination?.id === destination.id && (
-								<span className='manager-list__badge manager-list__badge--default'>Oletus</span>
+								<span className='manager-list__badge manager-list__badge--default'>{t('DestinationsPage.Default')}</span>
 							)}
 
 							<span className='shipment-row__open' aria-hidden='true'>
@@ -68,7 +70,7 @@ export default function DestinationsPage() {
 
 					{!destinationFetchError && destinations.length === 0 && (
 						<p className='manager-list__empty'>
-							Et ole vielä lisännyt määränpäitä. Lisää ensimmäinen määränpää aloittaaksesi.
+							{t('DestinationsPage.NoDestinations')}
 						</p>
 					)}
 				</section>

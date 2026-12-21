@@ -65,6 +65,23 @@
     "RegisterPage":{
         "CreateNewUser": "Create a new user account",
         "Email": "Email",
-        "YourEmail": "Your email"
+        "YourEmail": "Your email",
+        "PasswordPattern": "At least 8 characters: an uppercase letter, a lowercase letter, a number, and a special character.",
+        "ConfirmPassword": "Confirm password",
+        "RepeatPassword": "Repeat your password",
+        "CreateUserAccount": "Create account",
+        "CreatingNewUser": "Creating a user account...",
+        "AlreadyHaveAnAccount": "Do you already have an account",
+        "Login": "Log in"
+    },
+    "DestinationsPage":{
+        "OwnDestinations": "Own destinations",
+        "AddDestination": "Add destination",
+        "NoDestinations": "You haven't added any destinations yet. Add your first destination to get started.",
+        "Default": "Default"
+    },
+    "ProfilePage": {
+        "Profile": "Profile",
+        "DefaultDestination": "Default destination"
     }
 }
