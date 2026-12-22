@@ -167,7 +167,7 @@ export default function ProfilePage() {
 								<span>{t('ProfilePage.DefaultDestination')}</span>
 								<Dropdown
 									getOptionLabel={(destination) => destination?.destination_name ?? null}
-									label='Määränpää'
+									label={t('Dashboard.Destination')}
 									options={destinations}
 									selectedOption={selectedDestination ?? defaultDestination}
 									onChange={(option) => setSelectedDestination(option)}
@@ -183,7 +183,7 @@ export default function ProfilePage() {
 
 							<footer className='popup-form__actions'>
 								<button className='popup-form__submit' type='submit' disabled={loading}>
-									Tallenna
+									{t('ProfilePage.Save')}
 								</button>
 							</footer>
 						</form>
@@ -198,7 +198,7 @@ export default function ProfilePage() {
 								aria-controls='profile-password-form'
 								onClick={() => setIsPasswordSectionOpen((open) => !open)}
 							>
-								Vaihda salasana
+								{t('ProfilePage.ChangePassword')}
 								<Icon icon='chevron' color='none' viewbox='0 0 20 20' className='button-chevron' />
 							</button>
 
@@ -209,14 +209,14 @@ export default function ProfilePage() {
 								onSubmit={handlePasswordChange}
 							>
 								<label className='profile-field'>
-									<span>Vanha salasana</span>
+									<span>{t('ProfilePage.OldPassword')}</span>
 									<span className='profile-password-input'>
 										<input
 											id='old-password'
 											className='profile-input'
 											name='old-password'
 											type={visiblePasswordFields.old ? 'text' : 'password'}
-											placeholder='Salasanasi'
+											placeholder={t('LoginPage.YourPassword')}
 											value={oldPassword}
 											required
 											minLength={8}
@@ -247,19 +247,19 @@ export default function ProfilePage() {
 								</label>
 
 								<label className='profile-field'>
-									<span>Uusi salasana</span>
+									<span>{t('ProfilePage.NewPassword')}</span>
 									<span className='profile-password-input'>
 										<input
 											id='new-password'
 											className='profile-input'
 											name='new-password'
 											type={visiblePasswordFields.new ? 'text' : 'password'}
-											placeholder='Salasanasi'
+											placeholder={t('LoginPage.YourPassword')}
 											value={newPassword}
 											required
 											minLength={8}
 											pattern='(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}'
-											title='Vähintään 8 merkkiä: iso- ja pieni kirjain, numero sekä erikoismerkki.'
+											title={t('RegisterPage.PasswordPattern')}
 											onChange={(e) => setNewPassword(e.target.value)}
 										/>
 										<button
@@ -287,14 +287,14 @@ export default function ProfilePage() {
 								</label>
 
 								<label className='profile-field profile-password-form__confirm'>
-									<span>Varmista salasana</span>
+									<span>{t('RegisterPage.ConfirmPassword')}</span>
 									<span className='profile-password-input'>
 										<input
 											id='confirm-password'
 											className='profile-input'
 											name='confirm-password'
 											type={visiblePasswordFields.confirm ? 'text' : 'password'}
-											placeholder='Toista salasanasi'
+											placeholder={t('RegisterPage.RepeatPassword')}
 											value={confirmPassword}
 											required
 											minLength={8}
@@ -332,13 +332,13 @@ export default function ProfilePage() {
 
 								<footer className='popup-form__actions'>
 									<button className='popup-form__submit' type='submit' disabled={loading}>
-										Tallenna
+										{t('ProfilePage.Save')}
 									</button>
 								</footer>
 							</form>
 						</div>
 						<button className='delete-button' onClick={handleAccountDeletion} type='button'>
-							Poista käyttäjä
+							{t('ProfilePage.DeleteUser')}
 						</button>
 					</section>
 				</div>

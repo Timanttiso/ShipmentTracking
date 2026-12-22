@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactElement } from 'react';
 import './styles/Dropdown.css';
+import { useTranslation } from 'react-i18next';
 
 interface DropdownProps<T extends { id: number }> {
 	getOptionLabel: (option: T | null) => string | null;
@@ -25,6 +26,7 @@ export default function Dropdown<T extends { id: number }>({
 	const [isOpen, setIsOpen] = useState(false);
 	const dropdownRef = useRef<HTMLDivElement>(null);
 	const triggerRef = useRef<HTMLButtonElement>(null);
+	const { t } = useTranslation();
 
 	useEffect(() => {
 		if (!isOpen) return;
@@ -58,14 +60,14 @@ export default function Dropdown<T extends { id: number }>({
 			<button
 				aria-expanded={isOpen}
 				aria-haspopup='menu'
-				aria-label={`${label}: ${(getOptionLabel(selectedOption) ?? 'Valitse', label)}`}
+				aria-label={`${label}: ${(getOptionLabel(selectedOption) ?? t('Dropdown.Choose'), label)}`}
 				className='dropdown__trigger dropdown__trigger--select'
 				onClick={() => setIsOpen((open) => !open)}
 				ref={triggerRef}
 				type='button'
 				disabled={dropdownDisabled}
 			>
-				<span className='dropdown__value'>{getOptionLabel(selectedOption) ?? `Valitse ${label}`}</span>
+				<span className='dropdown__value'>{getOptionLabel(selectedOption) ?? `${t('Dropdown.Choose')} ${label}`}</span>
 				<span className='dropdown__chevron' aria-hidden='true' />
 			</button>
 			{isOpen && (
@@ -74,7 +76,7 @@ export default function Dropdown<T extends { id: number }>({
 						<span className='dropdown__add-icon' aria-hidden='true'>
 							+
 						</span>
-						<span>Lisää {label}</span>
+						<span>{t('Dropdown.Add')} {label}</span>
 					</button>
 					{options.map((option) => {
 						const mmsiLabel = getMmsiLabel?.(option);

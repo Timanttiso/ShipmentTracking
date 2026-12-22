@@ -8,6 +8,7 @@ import DestinationManagerPopup from './DestinationManagerPopup';
 import ShipManagerPopup from './ShipManagerPopup';
 import useDestinations from '../contexts/useDestinations';
 import useShips from '../contexts/useShips';
+import { useTranslation } from 'react-i18next';
 
 interface ShipmentManagerPopupProps {
 	shipments: Shipment[];
@@ -37,6 +38,7 @@ export default function ShipmentManagerPopup({
 	initialTab = 'Lisää',
 	initialShipmentToEdit = null,
 }: ShipmentManagerPopupProps): JSX.Element {
+	const { t } = useTranslation();
 	const { destinations, defaultDestination, destinationFetchError } = useDestinations();
 	const { ships, shipFetchError } = useShips();
 
@@ -218,9 +220,9 @@ export default function ShipmentManagerPopup({
 				>
 					<header className='popup-dialog__header'>
 						{activeTab === 'Lisää' ? (
-							<h2 id='add-ship-title'>Lisää lähetys</h2>
+							<h2 id='add-ship-title'>{t('AddShipmentPopup.AddShipment')}</h2>
 						) : (
-							<h2 id='add-ship-title'>Muokkaa lähetystä</h2>
+							<h2 id='add-ship-title'>{t('ShipmentManagerPopup.EditShipment')}</h2>
 						)}
 						<button
 							className='popup-dialog__close'
@@ -241,7 +243,7 @@ export default function ShipmentManagerPopup({
 								type='button'
 								aria-pressed={activeTab === tab}
 							>
-								<span>{tab}</span>
+								<span>{t(`ShipmentManagerPopup.${tab}`)}</span>
 							</button>
 						))}
 					</div>
@@ -249,7 +251,7 @@ export default function ShipmentManagerPopup({
 					<form className='popup-form' onSubmit={handleSubmit}>
 						{activeTab === 'Muokkaa' && (
 							<label className='popup-form__field'>
-								<span>Valitse lähetys</span>
+								<span>{t('ShipmentManagerPopup.ChooseShipment')}</span>
 								<select
 									className='manager-popup__select'
 									name='selected_shipment'
@@ -258,7 +260,7 @@ export default function ShipmentManagerPopup({
 									required
 								>
 									<option value='' disabled>
-										Valitse muokattava laiva
+										{t('ShipmentManagerPopup.ChooseEditedShipment')}
 									</option>
 									{shipments.map((option) => (
 										<option
@@ -274,7 +276,7 @@ export default function ShipmentManagerPopup({
 						)}
 
 						<label className='popup-form__field'>
-							<span>Lähetyksen nimi</span>
+							<span>{t('ShipmentManagerPopup.ShipmentName')}</span>
 							<input
 								autoFocus
 								name='shipment_name'
@@ -285,7 +287,7 @@ export default function ShipmentManagerPopup({
 										? setShipmentName(e.target.value)
 										: setEditName(e.target.value)
 								}
-								placeholder='Esim. Maalit'
+								placeholder={t('ShipmentManagerPopup.ShipmentNameExample')}
 								disabled={hasNoShipmentToEdit}
 								required
 								maxLength={120}

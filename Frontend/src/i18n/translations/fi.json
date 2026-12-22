@@ -82,6 +82,28 @@
     },
     "ProfilePage": {
         "Profile": "Profiili",
-        "DefaultDestination": "Oletus määränpää"
+        "DefaultDestination": "Oletus määränpää",
+        "Save": "Tallenna",
+        "ChangePassword": "Vaihda salasana",
+        "OldPassword": "Vanha salasana",
+        "NewPassword": "Uusi salasana",
+        "DeleteUser": "Poista käyttäjä"
+    },
+    "Dropdown":{
+        "Add": "Lisää",
+        "Choose": "Valitse"
+    },
+    "AddShipmentPopup":{
+        "NewShipment": "UUSI LÄHETYS",
+        "AddShipment": "Lisää lähetys"
+    },
+    "ShipmentManagerPopup":{
+        "EditShipment": "Muokkaa lähetystä",
+        "Lisää": "Lisää",
+        "Muokkaa": "Muokkaa",
+        "ChooseShipment": "Valitse lähetys",
+        "ChooseEditedShipment": "Valitse muokattava lähetys",
+        "ShipmentName": "Lähetyksen nimi",
+        "ShipmentNameExample": "Esim. Maalit"
     }
 }

@@ -82,6 +82,28 @@
     },
     "ProfilePage": {
         "Profile": "Profile",
-        "DefaultDestination": "Default destination"
+        "DefaultDestination": "Default destination",
+        "Save": "Save",
+        "ChangePassword": "Change password",
+        "OldPassword": "Old password",
+        "NewPassword": "New password",
+        "DeleteUser": "Delete user"
+    },
+    "Dropdown":{
+        "Add": "Add",
+        "Choose": "Choose"
+    },
+    "AddShipmentPopup":{
+        "NewShipment": "NEW SHIPMENT",
+        "AddShipment": "Add shipment"
+    },
+    "ShipmentManagerPopup":{
+        "EditShipment": "Edit shipment",
+        "Lisää": "Add",
+        "Muokkaa": "Edit",
+        "ChooseShipment": "Choose shipment",
+        "ChooseEditedShipment": "Choose shipment to edit",
+        "ShipmentName": "Shipment name",
+        "ShipmentNameExample": "E.g. Paints"
     }
 }

@@ -82,6 +82,28 @@
     },
     "ProfilePage": {
         "Profile": "Profil",
-        "DefaultDestination": "Standarddestination"
+        "DefaultDestination": "Standarddestination",
+        "Save": "Spara",
+        "ChangePassword": "Byt lösenord",
+        "OldPassword": "Gammalt lösenord",
+        "NewPassword": "Nytt lösenord",
+        "DeleteUser": "Ta bort användare"
+    },
+    "Dropdown":{
+        "Add": "Tillägga",
+        "Choose": "Välja"
+    },
+    "AddShipmentPopup":{
+        "NewShipment": "NY LEVERANS",
+        "AddShipment": "Lägg till försändelse"
+    },
+    "ShipmentManagerPopup":{
+        "EditShipment": "Redigera försändelse",
+        "Lisää": "Tillägga",
+        "Muokkaa": "Redigera",
+        "ChooseShipment": "Välj leverans",
+        "ChooseEditedShipment": "Välj försändelse att redigera",
+        "ShipmentName": "Sändningsnamn",
+        "ShipmentNameExample": "T.ex. färger"
     }
 }

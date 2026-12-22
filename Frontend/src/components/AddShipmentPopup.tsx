@@ -7,6 +7,7 @@ import DestinationManagerPopup from './DestinationManagerPopup';
 import ShipManagerPopup from './ShipManagerPopup';
 import useDestinations from '../contexts/useDestinations';
 import useShips from '../contexts/useShips';
+import { useTranslation } from 'react-i18next';
 
 interface AddShipmentPopupProps {
 	onClose: () => void;
@@ -14,6 +15,7 @@ interface AddShipmentPopupProps {
 }
 
 export default function AddShipmentPopup({ onClose, onAdd }: AddShipmentPopupProps): JSX.Element {
+	const { t } = useTranslation();
 	const { destinations, defaultDestination, destinationFetchError } = useDestinations();
 	const { ships, shipFetchError } = useShips();
 
@@ -119,8 +121,8 @@ export default function AddShipmentPopup({ onClose, onAdd }: AddShipmentPopupPro
 				>
 					<header className='popup-dialog__header'>
 						<div>
-							<p className='popup-dialog__eyebrow'>UUSI LÄHETYS</p>
-							<h2 id='add-shipment-title'>Lisää lähetys</h2>
+							<p className='popup-dialog__eyebrow'>{t('AddShipmentPopup.NewShipment')}</p>
+							<h2 id='add-shipment-title'>{t('AddShipmentPopup.AddShipment')}</h2>
 						</div>
 						<button
 							className='popup-dialog__close'
