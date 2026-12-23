@@ -104,6 +104,39 @@
         "ChooseShipment": "Välj leverans",
         "ChooseEditedShipment": "Välj försändelse att redigera",
         "ShipmentName": "Sändningsnamn",
-        "ShipmentNameExample": "T.ex. färger"
+        "ShipmentNameExample": "T.ex. färger",
+        "Eta": "Beräknad ankomsttid",
+        "Ship": "Fartyg",
+        "Cancel": "Avboka",
+        "Adding": "Lägger till...",
+        "Saving": "Sparande...",
+        "SaveChanges": "Spara ändringar"
+    },
+    "ShipmentInfoPopup":{
+        "Status": "Status",
+        "DistanceToDestination": "Resan till destinationen",
+        "LocationNotAvailableTitle": "Platsen är ännu inte tillgänglig",
+        "LocationNotAvailableText": "Var fartyget med din försändelse befinner sig visas här så snart det har registrerats.",
+        "WaitingOnLocationInfo": "Väntar på platsinformation",
+        "Edit": "Redigera",
+        "Delete": "Radera",
+        "Deleting": "Tar bort",
+        "ConfirmDelete": "Är du säker på att du vill ta bort försändelsen",
+        "ShipmentDeleted": "Försändelse borttagen.",
+        "ShipmentUpdated": "Försändelse uppdaterad."
+    },
+    "ShipManagerPopup":{
+        "EditShip": "Redigera fartyg",
+        "ChooseShip": "Välj ett skepp",
+        "ChooseEditedShip": "Välj ett skepp att redigera",
+        "NameAShip": "Ge fartyget ett namn",
+        "ShipNameExample": "E.g. The Flying Dutchman",
+        "ShipMMSI": "Fartygets MMSI",
+        "MMSIPattern": "En sekvens på 9 siffror.",
+        "MMSIExample": "T.ex. 123456789",
+        "ShipAdded": "Fartyg tillagt",
+        "ShipModified": "Fartyg modifierat.",
+        "ShipDeleteConfirm": "Är du säker på att du vill ta bort skeppet",
+        "ShipDeleted": "Fartyg borttaget."
     }
 }

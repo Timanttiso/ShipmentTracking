@@ -104,6 +104,39 @@
         "ChooseShipment": "Choose shipment",
         "ChooseEditedShipment": "Choose shipment to edit",
         "ShipmentName": "Shipment name",
-        "ShipmentNameExample": "E.g. Paints"
+        "ShipmentNameExample": "E.g. Paints",
+        "Eta": "Estimated time of arrival",
+        "Ship": "Ship",
+        "Cancel": "Cancel",
+        "Adding": "Adding...",
+        "Saving": "Saving...",
+        "SaveChanges": "Save changes"
+    },
+    "ShipmentInfoPopup":{
+        "Status": "Status",
+        "DistanceToDestination": "Distance to destination",
+        "LocationNotAvailableTitle": "Location is not available yet",
+        "LocationNotAvailableText": "The location of the ship carrying your shipment will be shown here once it has been detected.",
+        "WaitingOnLocationInfo": "Waiting on location information",
+        "Edit": "Edit",
+        "Delete": "Delete",
+        "Deleting": "Deleting",
+        "ConfirmDelete": "Are you sure you want to delete shipment",
+        "ShipmentDeleted": "Shipment deleted.",
+        "ShipmentUpdated": "Shipment updated."
+    },
+    "ShipManagerPopup":{
+        "EditShip": "Edit ship",
+        "ChooseShip": "Choose a ship",
+        "ChooseEditedShip": "Choose a ship to edit",
+        "NameAShip": "Name the ship",
+        "ShipNameExample": "E.g. The Flying Dutchman",
+        "ShipMMSI": "Ship's MMSI",
+        "MMSIPattern": "A 9-digit sequence.",
+        "MMSIExample": "E.g. 123456789",
+        "ShipAdded": "Ship added.",
+        "ShipModified": "Ship modified.",
+        "ShipDeleteConfirm": "Are you sure you want to delete ship",
+        "ShipDeleted": "Ship deleted."
     }
 }

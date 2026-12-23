@@ -295,7 +295,7 @@ export default function ShipmentManagerPopup({
 						</label>
 
 						<label className='popup-form__field'>
-							<span>Arvioitu saapumisaika</span>
+							<span>{t('ShipmentManagerPopup.Eta')}</span>
 							<input
 								name='eta'
 								type='datetime-local'
@@ -310,11 +310,11 @@ export default function ShipmentManagerPopup({
 						</label>
 
 						<div className='popup-form__field'>
-							<span>Laiva</span>
+							<span>{t('ShipmentManagerPopup.Ship')}</span>
 							<Dropdown
 								getOptionLabel={(s) => s?.ship_nickname ?? null}
 								getMmsiLabel={(s) => s?.mmsi ?? null}
-								label='Laiva'
+								label={t('ShipmentManagerPopup.Ship')}
 								options={ships}
 								selectedOption={activeTab === 'Lisää' ? selectedShip : selectedEditShip}
 								onChange={(option) =>
@@ -326,10 +326,10 @@ export default function ShipmentManagerPopup({
 						</div>
 
 						<div className='popup-form__field'>
-							<span>Määränpää</span>
+							<span>{t('Dashboard.Destination')}</span>
 							<Dropdown
 								getOptionLabel={(d) => d?.destination_name ?? null}
-								label='Määränpää'
+								label={t('Dashboard.Destination')}
 								options={destinations}
 								selectedOption={
 									activeTab === 'Lisää'
@@ -351,16 +351,16 @@ export default function ShipmentManagerPopup({
 						<footer className='popup-form__actions manager-popup__actions'>
 							<div className='manager-popup__primary-actions'>
 								<button className='popup-form__cancel' onClick={onClose} type='button'>
-									Peruuta
+									{t('ShipmentManagerPopup.Cancel')}
 								</button>
 								<button className='popup-form__submit' type='submit' disabled={hasNoShipmentToEdit}>
 									{activeTab === 'Lisää'
 										? submitting
-											? 'Lisätään...'
-											: 'Lisää lähetys'
+											? t('ShipmentManagerPopup.Adding')
+											: t('AddShipmentPopup.AddShipment')
 										: submitting
-											? 'Tallennetaan...'
-											: 'Tallenna muutokset'}
+											? t('ShipmentManagerPopup.Saving')
+											: t('ShipmentManagerPopup.SaveChanges')}
 								</button>
 							</div>
 						</footer>

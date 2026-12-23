@@ -104,6 +104,39 @@
         "ChooseShipment": "Valitse lähetys",
         "ChooseEditedShipment": "Valitse muokattava lähetys",
         "ShipmentName": "Lähetyksen nimi",
-        "ShipmentNameExample": "Esim. Maalit"
+        "ShipmentNameExample": "Esim. Maalit",
+        "Eta": "Arvioitu saapumisaika",
+        "Ship": "Laiva",
+        "Cancel": "Peruuta",
+        "Adding": "Lisätään...",
+        "Saving": "Tallennetaan...",
+        "SaveChanges": "Tallenna muutokset"
+    },
+    "ShipmentInfoPopup":{
+        "Status": "Tila",
+        "DistanceToDestination": "Matka määränpäähän",
+        "LocationNotAvailableTitle": "Sijainti ei ole vielä saatavilla",
+        "LocationNotAvailableText": "Lähetystäsi kuljettavan laivan sijainti näytetään tässä, kun se on havaittu.",
+        "WaitingOnLocationInfo": "Odottaa sijaintitietoa",
+        "Edit": "Muokkaa",
+        "Delete": "Poista",
+        "Deleting": "Poistetaan",
+        "ConfirmDelete": "Haluatko varmasti poistaa lähetyksen",
+        "ShipmentDeleted": "Lähetys poistettu.",
+        "ShipmentUpdated": "Lähetys Päivitetty."
+    },
+    "ShipManagerPopup":{
+        "EditShip": "Muokkaa laivaa",
+        "ChooseShip": "Valitse laiva",
+        "ChooseEditedShip": "Valitse muokattava laiva",
+        "NameAShip": "Nimeä Laiva",
+        "ShipNameExample": "T.ex. Den flygande holländaren",
+        "ShipMMSI": "Laivan MMSI",
+        "MMSIPattern": "9 numeron numerosarja.",
+        "MMSIExample": "Esim. 123456789",
+        "ShipAdded": "Laiva lisätty.",
+        "ShipModified": "Laiva muokattu.",
+        "ShipDeleteConfirm": "Haluatko varmasti poistaa laivan",
+        "ShipDeleted": "Laiva poistettu."
     }
 }

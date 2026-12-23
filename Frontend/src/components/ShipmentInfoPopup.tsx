@@ -7,6 +7,7 @@ import ShipmentManagerPopup from './ShipmentManagerPopup';
 import Icon from '../constants/Icons';
 import { deleteShipment } from '../services/api';
 import './styles/ShipmentInfoPopup.css';
+import { useTranslation } from 'react-i18next';
 
 interface shipmentInfoPopupProps {
 	setActiveMap: Dispatch<SetStateAction<Shipment | null>>;
@@ -28,6 +29,7 @@ export default function ShipmentInfoPopup({
 	shipments,
 	onAdd,
 }: shipmentInfoPopupProps): JSX.Element {
+	const { t } = useTranslation();
 	const [error, setError] = useState('');
 	const [deleting, setDeleting] = useState(false);
 	const [isEditing, setIsEditing] = useState(false);
@@ -57,7 +59,7 @@ export default function ShipmentInfoPopup({
 		setError('');
 		setSuccessMessage('');
 
-		if (!window.confirm(`Haluatko varmasti poistaa lähetyksen '${activeMap?.shipment_name}'?`)) return;
+		if (!window.confirm(`${t('ShipmentInfoPopup.ConfirmDelete')} '${activeMap?.shipment_name}'?`)) return;
 
 		setDeleting(true);
 
@@ -65,7 +67,7 @@ export default function ShipmentInfoPopup({
 			await deleteShipment(activeMap.id);
 			await populateShipments();
 			setActiveMap(null);
-			setSuccessMessage('Lähetys poistettu.');
+			setSuccessMessage(t('ShipmentInfoPopup.ShipmentDeleted'));
 		} catch (error: unknown) {
 			const message = error instanceof Error ? error.message : 'Yhteysvirhe';
 
@@ -84,7 +86,7 @@ export default function ShipmentInfoPopup({
 		setIsEditing(false);
 		await populateShipments();
 		setActiveMap(newShipment);
-		setSuccessMessage('Lähetys Päivitetty.');
+		setSuccessMessage(t('ShipmentInfoPopup.ShipmentUpdated'));
 	};
 
 	if (isEditing) {
@@ -129,15 +131,15 @@ export default function ShipmentInfoPopup({
 					</header>
 					<dl className='map-dialog__details'>
 						<div>
-							<dt>Arvioitu saapumisaika</dt>
+							<dt>{t('ShipmentManagerPopup.Eta')}</dt>
 							<dd>{formatDateTime(activeMap.eta, 'Ei arvioitua saapumisaikaa')}</dd>
 						</div>
 						<div>
-							<dt>Viimeksi päivitetty</dt>
+							<dt>{t('Dashboard.UpdatedAt')}</dt>
 							<dd>{formatDateTime(activeMap.ship_updated_at, 'Ei päivitystietoa')}</dd>
 						</div>
 						<div>
-							<dt>Määränpää</dt>
+							<dt>{t('Dashboard.Destination')}</dt>
 							<dd>{activeMap.destination_name}</dd>
 						</div>
 						<div>
@@ -145,18 +147,18 @@ export default function ShipmentInfoPopup({
 							<dd>{activeMap.mmsi}</dd>
 						</div>
 						<div>
-							<dt>Tila</dt>
+							<dt>{t('ShipmentInfoPopup.Status')}</dt>
 							<dd>
 								<span
 									className={`status-badge status-badge--${shipmentStatusLabels[activeMap.status] === 'Matkalla' ? 'in-transit' : shipmentStatusLabels[activeMap.status] === 'Saapunut' ? 'arrived' : 'delayed'}`}
 								>
 									<span className='status-badge__dot' aria-hidden='true'></span>
-									{shipmentStatusLabels[activeMap.status]}
+									{t(`Dashboard.Status.${shipmentStatusLabels[activeMap.status]}`)}
 								</span>
 							</dd>
 						</div>
 						<div>
-							<dt>Matka määränpäähän</dt>
+							<dt>{t('ShipmentInfoPopup.DistanceToDestination')}</dt>
 							<dd>{activeMap.distance_km} km</dd>
 						</div>
 					</dl>
@@ -171,12 +173,12 @@ export default function ShipmentInfoPopup({
 								<Icon icon='location' size={30} viewbox='0 0 24 24' color='none' stroke='#527c67' />
 							</div>
 							<div className='map-empty-state__copy'>
-								<h3>Sijainti ei ole vielä saatavilla</h3>
-								<p>Lähetystäsi kuljettavan laivan sijainti näytetään tässä, kun se on havaittu.</p>
+								<h3>{t('ShipmentInfoPopup.LocationNotAvailableTitle')}</h3>
+								<p>{t('ShipmentInfoPopup.LocationNotAvailableText')}</p>
 							</div>
 							<span className='map-empty-state__status'>
 								<span aria-hidden='true'></span>
-								Odottaa sijaintitietoa
+								{t('ShipmentInfoPopup.WaitingOnLocationInfo')}
 							</span>
 						</div>
 					)}
@@ -191,7 +193,7 @@ export default function ShipmentInfoPopup({
 								onClick={handleDelete}
 								disabled={activeMap === null}
 							>
-								{deleting ? 'Poistetaan' : 'Poista'}
+								{deleting ? t('ShipmentInfoPopup.Deleting') : t('ShipmentInfoPopup.Delete')}
 							</button>
 
 							<button
@@ -207,7 +209,7 @@ export default function ShipmentInfoPopup({
 									viewbox='0 0 24 24'
 									className='shipment-info__edit-icon'
 								/>
-								Muokkaa
+								{t('ShipmentInfoPopup.Edit')}
 							</button>
 						</div>
 					</footer>

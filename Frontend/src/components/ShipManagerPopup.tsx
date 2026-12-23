@@ -6,6 +6,7 @@ import { addUserShip, updateShip, deleteShip } from '../services/api';
 import useShips from '../contexts/useShips';
 import './styles/ManagerPopup.css';
 import './styles/ShipsManagerPopup.css';
+import { useTranslation } from 'react-i18next';
 
 interface ShipManagerPopupProps {
 	onClose: () => void;
@@ -24,6 +25,7 @@ export default function ShipManagerPopup({
 	initialTab = 'Lisää',
 	initialShipToEdit = null,
 }: ShipManagerPopupProps) {
+	const { t } = useTranslation();
 	const { ships, populateShips } = useShips();
 
 	const [activeTab, setActiveTab] = useState<(typeof tabs)[number]>(initialTab);
@@ -62,7 +64,7 @@ export default function ShipManagerPopup({
 				setSelectedShip?.(addedShip);
 				await populateShips();
 				handleOnSuccess();
-				setSuccessMessage('Laiva lisätty.');
+				setSuccessMessage(t('ShipManagerPopup.ShipAdded'));
 				if (setSelectedShip) onClose();
 			} catch (error: unknown) {
 				const message = error instanceof Error ? error.message : 'Yhteysvirhe';
@@ -91,7 +93,7 @@ export default function ShipManagerPopup({
 
 				await populateShips();
 				handleOnSuccess();
-				setSuccessMessage('Laiva muokattu.');
+				setSuccessMessage(t('ShipManagerPopup.ShipModified'));
 			} catch (error: unknown) {
 				const message = error instanceof Error ? error.message : 'Yhteysvirhe';
 
@@ -111,7 +113,7 @@ export default function ShipManagerPopup({
 		setError('');
 		setSuccessMessage('');
 
-		if (!window.confirm(`Haluatko varmasti poistaa laivan '${shipToEdit?.ship_nickname}'?`)) return;
+		if (!window.confirm(`${t('ShipManagerPopup.ShipDeleteConfirm')} '${shipToEdit?.ship_nickname}'?`)) return;
 
 		setDeleting(true);
 
@@ -120,7 +122,7 @@ export default function ShipManagerPopup({
 			await populateShips();
 			if (setSelectedShip && selectedShip?.id === shipToEdit.id) setSelectedShip(null);
 			handleOnSuccess();
-			setSuccessMessage('Laiva poistettu.');
+			setSuccessMessage(t('ShipManagerPopup.ShipDeleted'));
 		} catch (error: unknown) {
 			const message = error instanceof Error ? error.message : 'Yhteysvirhe';
 
@@ -157,9 +159,9 @@ export default function ShipManagerPopup({
 			>
 				<header className='popup-dialog__header'>
 					{activeTab === 'Lisää' ? (
-						<h2 id='add-ship-title'>Lisää laiva</h2>
+						<h2 id='add-ship-title'>{t('ShipsPage.AddShip')}</h2>
 					) : (
-						<h2 id='add-ship-title'>Muokkaa laivaa</h2>
+						<h2 id='add-ship-title'>{t('ShipManagerPopup.EditShip')}</h2>
 					)}
 					<button className='popup-dialog__close' onClick={onClose} type='button' aria-label='Sulje ikkuna'>
 						×
@@ -175,7 +177,7 @@ export default function ShipManagerPopup({
 							type='button'
 							aria-pressed={activeTab === tab}
 						>
-							<span>{tab}</span>
+							<span>{t(`ShipmentManagerPopup.${tab}`)}</span>
 						</button>
 					))}
 				</div>
@@ -184,7 +186,7 @@ export default function ShipManagerPopup({
 					<div className='manager-popup-inputs'>
 						{activeTab === 'Muokkaa' && (
 							<label className='popup-form__field'>
-								<span>Valitse laiva</span>
+								<span>{t('ShipManagerPopup.ChooseShip')}</span>
 								<select
 									className='manager-popup__select'
 									name='selected_ship'
@@ -193,7 +195,7 @@ export default function ShipManagerPopup({
 									required
 								>
 									<option value='' disabled>
-										Valitse muokattava laiva
+										{t('ShipManagerPopup.ChooseEditedShip')}
 									</option>
 									{ships.map((option) => (
 										<option
@@ -209,7 +211,7 @@ export default function ShipManagerPopup({
 						)}
 
 						<label className='popup-form__field'>
-							<span>Nimeä Laiva</span>
+							<span>{t('ShipManagerPopup.NameAShip')}</span>
 							<input
 								autoFocus
 								name='ship_nickname'
@@ -220,7 +222,7 @@ export default function ShipManagerPopup({
 										? (e) => setShipName(e.target.value)
 										: (e) => setShipToEditName(e.target.value)
 								}
-								placeholder='Esim. Lentävä Hollantilainen'
+								placeholder={t('ShipManagerPopup.ShipNameExample')}
 								disabled={hasNoShipToEdit}
 								required
 								maxLength={100}
@@ -228,21 +230,21 @@ export default function ShipManagerPopup({
 						</label>
 
 						<label className='popup-form__field'>
-							<span>Laivan MMSI</span>
+							<span>{t('ShipManagerPopup.ShipMMSI')}</span>
 							<input
 								autoFocus
 								name='ship_mmsi'
 								type='text'
 								inputMode='numeric'
 								pattern='[0-9]*'
-								title='9 numeron numerosarja.'
+								title={t('ShipManagerPopup.MMSIPattern')}
 								value={activeTab === 'Lisää' ? shipMmsi : shipToEditMmsi}
 								onChange={
 									activeTab === 'Lisää'
 										? (e) => setShipMmsi(e.target.value)
 										: (e) => setShipToEditMmsi(e.target.value)
 								}
-								placeholder='Esim. 123456789'
+								placeholder={t('ShipManagerPopup.MMSIExample')}
 								disabled={hasNoShipToEdit}
 								required
 								minLength={9}
@@ -262,14 +264,14 @@ export default function ShipManagerPopup({
 									onClick={handleDelete}
 									disabled={shipToEdit === null}
 								>
-									{deleting ? 'Poistetaan' : 'Poista'}
+									{deleting ? t('ShipmentInfoPopup.Deleting') : t('ShipmentInfoPopup.Delete')}
 								</button>
 							</div>
 						)}
 
 						<div className='manager-popup__primary-actions'>
 							<button className='popup-form__cancel' onClick={onClose} type='button'>
-								Peruuta
+								{t('ShipmentManagerPopup.Cancel')}
 							</button>
 
 							<button
@@ -279,11 +281,11 @@ export default function ShipManagerPopup({
 							>
 								{activeTab === 'Lisää'
 									? submitting
-										? 'Lisätään...'
-										: 'Lisää laiva'
+										? t('ShipmentManagerPopup.Adding')
+										: t('ShipsPage.AddShip')
 									: submitting
-										? 'Tallennetaan...'
-										: 'Tallenna muutokset'}
+										? t('ShipmentManagerPopup.Saving')
+										: t('ShipmentManagerPopup.SaveChanges')}
 							</button>
 						</div>
 					</footer>
